@@ -313,29 +313,30 @@ footer{font:400 var(--s)/1.6 var(--sans);color:var(--secondary);margin-top:40px;
   </div>
   <div class="tracks suite" style="margin-top:16px">
     <h3>The Takeoff suite</h3>
+    <p class="d" style="margin:0 0 12px">A new arrangement, December 2026. It restores some additional ideas from my initial composition that didn't make the final version of the game.</p>
     <div class="suite-top">
       <button class="sp" aria-label="Play the suite"></button>
-      <div><div class="t"><span class="now">Every loop in the game, in running order</span></div><div class="d"><span class="pos">0:00</span> / 7:47</div></div>
+      <div><div class="t"><span class="now">The whole score, as one piece</span></div><div class="d"><span class="pos">0:00</span> / 6:52</div></div>
       <button class="snext" aria-label="Next chapter">Next &rarr;</button>
     </div>
     <div class="sbar" role="slider" aria-label="Position in the suite" tabindex="0"><i></i></div>
     <ol class="chapters">
       <li><button data-t="0.00"><span class="cn">Drift</span><span class="ct">0:00</span></button></li>
-      <li><button data-t="13.91"><span class="cn">After the corner</span><span class="ct">0:13</span></button></li>
-      <li><button data-t="41.74"><span class="cn">Arc gates</span><span class="ct">0:41</span></button></li>
-      <li><button data-t="69.57"><span class="cn">Flight</span><span class="ct">1:09</span></button></li>
-      <li><button data-t="111.30"><span class="cn">Quiet rooms</span><span class="ct">1:51</span></button></li>
-      <li><button data-t="139.13"><span class="cn">Mites</span><span class="ct">2:19</span></button></li>
-      <li><button data-t="166.96"><span class="cn">Weakness</span><span class="ct">2:46</span></button></li>
-      <li><button data-t="222.61"><span class="cn">The court</span><span class="ct">3:42</span></button></li>
-      <li><button data-t="250.43"><span class="cn">Auto fire</span><span class="ct">4:10</span></button></li>
-      <li><button data-t="306.09"><span class="cn">Hangar flood</span><span class="ct">5:06</span></button></li>
-      <li><button data-t="347.83"><span class="cn">Hangar emptied</span><span class="ct">5:47</span></button></li>
-      <li><button data-t="361.74"><span class="cn">Chart room</span><span class="ct">6:01</span></button></li>
-      <li><button data-t="389.57"><span class="cn">Room by room</span><span class="ct">6:29</span></button></li>
-      <li><button data-t="403.48"><span class="cn">The way out</span><span class="ct">6:43</span></button></li>
+      <li><button data-t="14.51"><span class="cn">After the corner</span><span class="ct">0:14</span></button></li>
+      <li><button data-t="42.34"><span class="cn">Arc gates</span><span class="ct">0:42</span></button></li>
+      <li><button data-t="70.17"><span class="cn">Flight</span><span class="ct">1:10</span></button></li>
+      <li><button data-t="125.82"><span class="cn">Quiet rooms</span><span class="ct">2:05</span></button></li>
+      <li><button data-t="153.64"><span class="cn">Mites</span><span class="ct">2:33</span></button></li>
+      <li><button data-t="181.47"><span class="cn">Weakness</span><span class="ct">3:01</span></button></li>
+      <li><button data-t="209.30"><span class="cn">The court</span><span class="ct">3:29</span></button></li>
+      <li><button data-t="237.12"><span class="cn">Auto fire</span><span class="ct">3:57</span></button></li>
+      <li><button data-t="264.95"><span class="cn">Hangar flood</span><span class="ct">4:24</span></button></li>
+      <li><button data-t="306.69"><span class="cn">Hangar emptied</span><span class="ct">5:06</span></button></li>
+      <li><button data-t="320.60"><span class="cn">Chart room</span><span class="ct">5:20</span></button></li>
+      <li><button data-t="348.43"><span class="cn">Room by room</span><span class="ct">5:48</span></button></li>
+      <li><button data-t="362.34"><span class="cn">The way out</span><span class="ct">6:02</span></button></li>
     </ol>
-    <audio preload="none" src="audio/suite.mp3"></audio>
+    <audio preload="none" src="audio/suite.mp3?v=13"></audio>
   </div>
 </div>
 
@@ -452,7 +453,7 @@ footer{font:400 var(--s)/1.6 var(--sans);color:var(--secondary);margin-top:40px;
   var PLAY='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
   var PAUSE='<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" fill="currentColor"/><rect x="8.3" y="2" width="3.2" height="10" fill="currentColor"/></svg>';
   var a=S.querySelector('audio'),sp=S.querySelector('.sp'),nx=S.querySelector('.snext'),bar=S.querySelector('.sbar'),fill=bar.querySelector('i'),now=S.querySelector('.now'),pos=S.querySelector('.pos');
-  var chips=[].slice.call(S.querySelectorAll('.chapters button')),T=chips.map(function(c){return +c.dataset.t;}),TOTAL=467;
+  var chips=[].slice.call(S.querySelectorAll('.chapters button')),T=chips.map(function(c){return +c.dataset.t;}),TOTAL=412;
   function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
   function idx(t){var i=0;for(var k=0;k<T.length;k++)if(t>=T[k]-0.05)i=k;return i;}
   function paint(){var t=a.currentTime||0,d=a.duration||TOTAL,i=idx(t);fill.style.width=(100*t/d)+'%';pos.textContent=fmt(t);
