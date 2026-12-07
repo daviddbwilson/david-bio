@@ -77,9 +77,11 @@ h3{font:600 var(--m)/1.4 var(--sans);letter-spacing:-.01em;color:var(--heading);
 @media (prefers-reduced-motion:reduce){.ping::before,.ping::after{animation:none;opacity:0}.playcard{transition:none}}
 @media (max-width:860px){
   .playcard{height:auto;padding:0 0 24px}
-  .pc-art{position:relative;left:auto;right:auto;top:auto;aspect-ratio:1155/440;margin:20px -24px 0 20px}
-  .ping{top:80.7%}
-  .pc-copy{position:static;width:auto;padding:20px 20px 0}
+  .playcard{box-shadow:0 0 0 1px rgba(50,50,93,.06)}
+  .pc-art{position:relative;left:auto;right:auto;top:auto;aspect-ratio:1155/505;margin:0;border-radius:0;box-shadow:none}
+  .pc-art img{height:100%;object-fit:cover;object-position:top}
+  .ping{top:65.7%}
+  .pc-copy{position:static;width:auto;padding:20px 22px 0}
 }
 
 /* figures */
@@ -161,7 +163,7 @@ footer{font:400 var(--s)/1.6 var(--sans);color:var(--secondary);margin-top:40px;
 
 <section class="col prose stack" style="margin-top:32px">
 <p>Takeoff is an interactive short story that you play like a game.</p>
-<p>It's amazing that I could make it after-hours in less than a week! Working on it was a joy, and I could happily keep going for a lot longer, but it's a little side project and it's time to call it a day.</p>
+<p>It's amazing to me that I could make it after-hours in less than a week! Working on it was a joy, and I could happily keep going for a lot longer, but it's a little side project and it's time to call it a day.</p>
 <p>I'd like to walk you through how I made it using Claude Projects, Fable 5.2 (with a little Opus 5.5), and a personal Claude Max plan.</p>
 <p>But first, the story: a small probe drone wakes up on a derelict spaceship. It learns to see, then to fly, then... well, I suggest you play it for yourself, because I think it's pretty surprising and there are <em>spoilers ahead</em>.</p>
 <p>You need 5–10 minutes, a laptop, and sound on:</p>
@@ -192,8 +194,7 @@ footer{font:400 var(--s)/1.6 var(--sans);color:var(--secondary);margin-top:40px;
 
 <section class="col prose stack">
 <h2>Eight ways to play one game</h2>
-<p>The camera, the look and the controls all follow what the drone can do and the level it thinks at.</p>
-<p>So you start seeing almost nothing, then fly with momentum in pencil, then fly precisely in full light, then aim by hand, until the gun aims and fires itself. Then the ship becomes a map you step through room to room, and then it doesn't need you to step. I think the evolving play style is the most novel thing about Takeoff. Each stage is a small game of its own, and they share one engine. I wouldn't have tried building eight small games in a week before this.</p>
+<p>You start seeing almost nothing, then fly with momentum in pencil, then fly precisely in full light, then aim by hand, until the gun aims and fires itself. Then the ship becomes a map you step through room to room, and then it doesn't need you to step. I think the evolving play style is the most novel thing about Takeoff. Each stage is a small game of its own, and they share one engine. I wouldn't have tried building eight small games in a week before this.</p>
 </section>
 
 <div class="wide grid g4" style="margin-top:32px">
