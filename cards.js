@@ -263,6 +263,24 @@ window.DB_CARDS = {
         tone: "#101216",
         alt: "Four automated screenshots of rooms in the game, each with its test's file name underneath",
     },
+    // The video is a slow push-in on the screen on my desk at work, made from
+    // two photos, one taken closer than the other. The image is its first
+    // frame. The tone is the dark of the screen's frame, which the video ends on.
+    vsmp: {
+        url: "https://github.com/daviddbwilson/vsmp",
+        badge: "Code",
+        icon: "site",
+        action: "See the code",
+        caption: "Reliving Dune, very slowly",
+        image: "assets/cards/16-vsmp-desk.webp",
+        video: "assets/cards/16-vsmp-desk.mp4",
+        width: 800,
+        height: 600,
+        tone: "#2b2a27",
+        // The screen starts right of centre and ends in the middle.
+        focus: "60% 55%",
+        alt: "A small black-framed e-ink screen on my desk at work, beside a monitor and two model spaceships. The clip moves slowly in until the screen fills the picture. It shows a still from Dune in shades of grey: two figures in long coats standing in a field of stone tombs.",
+    },
     // No url: this one is a picture only, on "wife and two kids".
     // The children's faces are covered in the image file itself.
     family: {

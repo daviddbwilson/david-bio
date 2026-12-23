@@ -11,7 +11,7 @@ I started building software in 9th grade, modding video games before I could cod
 
 I joined Hex in early 2026 to reimagine how we build dashboards. I took our generative data apps from first prototype to launch in two months, including building the evals. Since then I've worked on the last mile: the AI builds the app, but people still need precise control over the details. I also hold the somewhat dubious distinction of being the company's top AI spender.
 
-I also work on personal projects. A fun recent one is Takeoff, a short interactive story. I wrote about how I made it.
+I also work on personal projects. A fun recent one is Takeoff, a short interactive story. I wrote about how I made it. Another plays movies on an e-ink screen at my desk, one frame a minute.
 
 I'm from Cape Town and have lived on four continents. I now live in San Francisco with my wife and two kids.
 
@@ -29,6 +29,7 @@ I'm from Cape Town and have lived on four continents. I now live in San Francisc
 - How we used evals to improve an AI feature (blog post): https://hex.tech/blog/we-used-evals-to-improve-ai-feature/
 - Takeoff, a short interactive story played on a keyboard: https://takeoff.david.bio/
 - How I made Takeoff (blog post): https://david.bio/blog/how-i-made-takeoff/
+- Very Slow Movie Player, which plays a film on an e-ink screen one frame a minute (code): https://github.com/daviddbwilson/vsmp
 
 ## Get in touch
 
