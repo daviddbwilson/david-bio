@@ -2,7 +2,7 @@
 
 # Ambient, yet excellent: the making of the Aruba sensors
 
-This is a peek behind the scenes at how our team designed two new products, the Aruba G-Series Sensors: why we built them the way we did, what problems we were solving, and what obstacles almost stopped us in our tracks.
+This is a peek behind the scenes at how our team designed two new products, the Aruba G-Series sensors: why we built them the way we did, what problems we were solving, and what obstacles almost stopped us in our tracks.
 
 ![Illustration of two people putting the finishing touches on a column-shaped sensor](img/hero.jpg)
 
@@ -36,7 +36,7 @@ We built an ultra-simple dashboard, without metrics or charts on the main page, 
 
 A green smiley face means everything is good. Hovering and clicking to drill down reveals more and more detailed charts and data.
 
-We set a new standard, which competitors now imitate down to our colors and formatting.
+Competitors now imitate it, down to our colors and formatting.
 
 ![The dashboard on a laptop: a row of green smiley faces](img/dashboard.png)
 *Dashboard reimagined: ultra-simple to learn and use.*
@@ -45,7 +45,7 @@ We also asked ourselves: what would be the simplest and most awesome way to depl
 
 We worked backwards from the experience we'd defined. Each sensor had a cellular modem. We pre-installed SIM cards and managed connectivity ourselves: harder for us, but easier for customers. Adhesive backing meant tool-free mounting.
 
-### On to something
+### Onto something
 
 The products proved so easy to set up and use that customers often ordered five sensors... then twenty... then hundreds or thousands more. Both bets paid off.
 
@@ -139,7 +139,7 @@ We spent months finessing the industrial design in concert with the electronic, 
 *One week's progress on the column shape, early in the project.*
 
 ![Cross-section drawings comparing two circuit board placements inside the sensor](img/pcb-placement.jpg)
-*One iteration among dozens: a proposal to move the circuit board inside the sensor.*
+*One of many iterations: a proposal to move the circuit board inside the sensor.*
 
 A good example is the subtle status LED. Recessed in the sensor's chin, it usually glows a gentle white. It is in fact two separate LEDs, which allows the sensor to display simple or complex states. White means online; half white and half blue means online and Bluetooth active. If you're using the companion Aruba UXI app (more on that later), you can tap "identify me" on any sensor to activate a colorful rainbow effect on the LEDs. This rainbow mode helps when the sensor is mounted and its serial number is out of view. It's also just plain fun.
 
@@ -151,7 +151,7 @@ Due to practical limitations, the LEDs themselves are almost three inches away f
 ![A cutaway drawing showing the path of a light pipe through the sensor](img/light-pipe.jpg)
 *The LED light pipes, about three inches long, took multiple rounds of simulation and prototyping.*
 
-Another is the vents, or the lack of them. The sensor has strict thermal requirements: neither the internal electronics nor the external surfaces can get too hot. By painstakingly moving the hottest components, adding heat sinks and spreaders, changing materials, and making other adjustments, we avoided vents altogether. It was such a battle. I think every other person on the team was willing to fold at some point, but I was adamant: no vents.
+Another example is the vents, or the lack of them. The sensor has strict thermal requirements: neither the internal electronics nor the external surfaces can get too hot. By painstakingly moving the hottest components, adding heat sinks and spreaders, changing materials, and making other adjustments, we avoided vents altogether. It was such a battle. More than once the easy answer was to just add them. I dug in my heels, and the team found a way.
 
 ![Five versions of the column with different vent designs](img/vents.jpg)
 *Exploration of different venting options.*
@@ -165,7 +165,7 @@ Every Tuesday morning we met in Bould's airy studio to review the latest work an
 ![Bould Design's studio: glass-walled meeting rooms under a high white ceiling](img/bould-studio.jpg)
 *Bould Design's studio, where we worked together every Tuesday morning for months.*
 
-The sessions could be thrillingly creative and productive. There were new designs to consider, mockups to debate, 3D prints to test. In our small group it felt OK to suggest even crazy ideas. Sometimes someone might even riff on what seemed like a bad idea to make it a better one.
+The sessions could be thrillingly creative and productive. There were new designs to consider, mockups to debate, 3D prints to test. In our small group it felt OK to suggest even crazy ideas. Sometimes someone might riff on what seemed like a bad idea to make it a better one.
 
 Later that morning we'd sync up with the broader UXI and Aruba teams working on hardware, software, logistics, compliance, and more. Dozens of people. That night we'd sync up with our manufacturing partners in China and Taiwan. We could make a design decision in the morning and have the whole global team discuss it, refine it, and get on the same page within 12 hours.
 
@@ -216,7 +216,7 @@ We were stumped and time was running out. We started reconsidering rejected opti
 
 Nothing felt right. Exasperated, my co-founder Ross and I kept coming back to the same idea, and we couldn't shake it: "You should just be able to open an app, walk around – no pairing – and sensors should set themselves up!"
 
-We both knew this would be the right user experience, even though we didn't know how to achieve it.
+We both knew this would be the right user experience, even though we didn't know how to achieve it. We refocused our efforts on solving for this specific experience.
 
 ### End-to-end encryption
 
@@ -271,7 +271,7 @@ When a customer lifts the padded lid of the new sensor's long, rectangular kraft
 ![The open box, with the sensor suspended in the middle](img/box-open.jpg)
 *The sensor "floats" in the middle of the packaging; preserving structural integrity took some creative engineering.*
 
-Despite our early start, the very last change we made before mass production was a tweak to the packaging. Packaging really does take longer than you expect.
+Even after months of testing, the very last change we made before mass production was a tweak to the packaging. Packaging really does take longer than you expect.
 
 ## 5. Looking back
 
