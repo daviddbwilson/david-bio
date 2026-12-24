@@ -17,7 +17,7 @@ I'm from Cape Town and have lived on four continents. I now live in San Francisc
 
 ## Links
 
-- Bould Design's case study on the sensor we designed together: https://www.bould.com/work/aruba
+- Ambient, yet excellent: the making of the Aruba sensors (blog post, written in 2020): https://david.bio/blog/aruba-sensors/
 - Disney's testimonial for Cape Networks (video): https://vimeo.com/738368274
 - Neon, the data tool Hunch started as (video): https://neon.ac/preview
 - Hunch, the AI workflow builder (video): https://x.com/Scobleizer/status/1784743064541757913

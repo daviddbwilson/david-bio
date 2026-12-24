@@ -86,25 +86,23 @@ window.DB_CARDS = {
         fullBleed: true,
         alt: "David, smiling, in a cream cable-knit jumper",
     },
-    hardware: {
-        url: "https://www.bould.com/work/aruba",
-        badge: "Case study",
+    // The 2020 post about designing the sensors, on "hardware and software".
+    // The clip is cut from three of the post's pictures: the sensor on a wall
+    // (moving slowly in), its status light changing colour, and the dashboard.
+    // Nine seconds, and the last frame runs into the first.
+    sensors: {
+        url: "/blog/aruba-sensors/",
+        badge: "Blog post",
         icon: "post",
-        caption: "I loved working with Fred Bould and his team to design our sensor",
-        image: "assets/cards/11-cape-sensor-mounting.webp",
-        width: 768,
-        height: 432,
-        tone: "#1a1a1a",
-        alt: "Five steps of mounting the sensor: a wall plate, a bracket, a yellow network cable, and the white ribbed sensor clipping on",
-    },
-    // No url: a picture and a caption only, on the word "software".
-    software: {
-        caption: "Simple at a glance. More detail as you dig.",
-        image: "assets/cards/10-cape-dashboard.webp",
+        caption: "The making of our sensors, written in 2020",
+        image: "assets/cards/17-cape-sensors.webp",
+        video: "assets/cards/17-cape-sensors.mp4",
         width: 800,
-        height: 435,
-        tone: "#161d18",
-        alt: "The Cape dashboard on a laptop, with a green smiley for each part of the network, in front of a monitor showing detailed WiFi charts",
+        height: 450,
+        tone: "#1c1d21",
+        // The sensor is on the right, a third of the way down.
+        focus: "72% 30%",
+        alt: "A slim white sensor on an office wall beside a glass door. The clip moves in on it, shows its status light changing colour, then the Cape dashboard with a green smiley for each part of the network.",
     },
     disney: {
         url: "https://vimeo.com/738368274",
