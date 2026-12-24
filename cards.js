@@ -87,22 +87,24 @@ window.DB_CARDS = {
         alt: "David, smiling, in a cream cable-knit jumper",
     },
     // The 2020 post about designing the sensors, on "hardware and software".
-    // The clip is cut from three of the post's pictures: the sensor on a wall
-    // (moving slowly in), its status light changing colour, and the dashboard.
-    // Nine seconds, and the last frame runs into the first.
+    // The clip is three pictures: the dashboard (drifting from the laptop's
+    // smiley faces up to the monitor's charts), the sensor on a wall (moving
+    // slowly in), then its status light changing colour. Under ten seconds,
+    // and the last frame runs into the first.
     sensors: {
         url: "/blog/aruba-sensors/",
         badge: "Blog post",
         icon: "post",
-        caption: "The making of our sensors, written in 2020",
-        image: "assets/cards/17-cape-sensors.webp",
-        video: "assets/cards/17-cape-sensors.mp4",
+        caption: "How we made network monitoring feel simple",
+        // ?v= because the clip was recut under the same name.
+        image: "assets/cards/17-cape-sensors.webp?v=2",
+        video: "assets/cards/17-cape-sensors.mp4?v=2",
         width: 800,
         height: 450,
-        tone: "#1c1d21",
-        // The sensor is on the right, a third of the way down.
-        focus: "72% 30%",
-        alt: "A slim white sensor on an office wall beside a glass door. The clip moves in on it, shows its status light changing colour, then the Cape dashboard with a green smiley for each part of the network.",
+        tone: "#161d18",
+        // The smiley faces are in the lower left.
+        focus: "35% 60%",
+        alt: "The Cape dashboard on a laptop, with a green smiley for each part of the network, in front of a monitor showing detailed WiFi charts. The clip drifts across it, then shows a slim white sensor on an office wall and its status light changing colour.",
     },
     disney: {
         url: "https://vimeo.com/738368274",
