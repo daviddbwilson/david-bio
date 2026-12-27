@@ -10,3 +10,11 @@ After editing `index.html`:
 3. Verify both files reflect the same text
 
 This ensures the markdown file can be used as a reference for AI tools, content reviews, and future editing without parsing HTML.
+
+## The grid at the foot of blog posts
+
+Every post ends with the same "More to read, watch and play" grid: the other posts as wide billboards, then smaller tiles for work linked from the home page.
+
+- The words, pictures and order live in `blog/build_more.py`. Run `python3 blog/build_more.py` after editing it; it rewrites the block between the `<!-- more:start -->` and `<!-- more:end -->` markers in each post (and rebuilds the sensors post, whose page is generated). Never edit that block by hand.
+- Styles are in `blog/more.css`, hover and scroll-in in `blog/more.js`. After changing either, bump `V` in `build_more.py` and re-run it, or returning visitors keep their cached copy.
+- A new post needs the two markers, an entry in `POSTS` and an entry in `PAGES`. If a post's title or reading time changes, update its entry in `POSTS` too.
