@@ -1,22 +1,24 @@
-> I wrote this in 2020 for the Aruba blog, when I led product, design, engineering, and sales for Aruba User Experience Insight (formerly Cape Networks, the company I co-founded). Aruba has since removed its older posts, so I've restored this one here, with the original images and an edit for length. Read it as a snapshot from then.
+# What it took to make network monitoring ridiculously easy
 
-# Ambient, yet excellent: the making of the Aruba sensors
+"The Wi-Fi sucks."
 
-This is a peek behind the scenes at how our team designed two new products, the Aruba G-Series sensors: why we built them the way we did, what problems we were solving, and what obstacles almost stopped us in our tracks.
+If you're responsible for IT at a thousand retail stores, how do you investigate a complaint like that? Is it actually the Wi-Fi? The internet connection? The point-of-sale system?
+
+Ideally you'd go to the store and try it yourself.
+
+We founded Cape Networks to build the next best thing. A sensor is essentially an "automated user" in a box. It connects to a network and uses websites and applications just like you or I would, sending performance data back to the cloud.
+
+We had a slight problem, though. Our prospective customers had just gone to considerable trouble and expense to install a network. We were proposing they install a whole lot more networking equipment to tell them how well they're doing.
+
+We had to make it ridiculously easy.
+
+Here's how we did it.
 
 ![Illustration of two people putting the finishing touches on a column-shaped sensor](img/hero.jpg)
 
 ## 1. Starting up
 
-We founded Cape Networks to solve the problem of measuring wireless and wired end-user experience for IT organizations. In 2018 we joined Aruba, to scale our solution worldwide, and became Aruba User Experience Insight (UXI).
-
-### An army of automated Wi-Fi and app testers
-
-Are applications like Zoom, Slack, and Teams performing well for end users? It's hard for IT teams to tell. They need to investigate vague complaints like "the Wi-Fi sucks" by testing in person, which is time-consuming or not even possible.
-
-Our solution was cloud-based analysis and visualization of data collected by on-premises sensors. Sensors, in the networking world, are "automated users". They connect to any network, just like you or I would, to measure application performance first-hand.
-
-At the time, existing sensor products were so clunky and complicated that most IT teams ignored them or even tried to build their own. We saw a way to do better, and it wasn't the obvious one.
+At the time, existing sensors were so clunky and complicated that most IT teams ignored them or even tried to build their own. We believed there was a market for a radically more user-friendly approach.
 
 ### Two bets
 
@@ -24,7 +26,7 @@ We made two contrarian bets on how we'd tackle the problem:
 
 **1. Simplicity:** Many enterprise networking products are built by network geeks for other network geeks who relish complexity. We bet against that: there are many more networks out there than network experts. Ours had to be super simple, even fun.
 
-**2. Zero-touch deployment:** Installing new networking devices is a major project. Engineers often pre-configure devices and ship them to local technicians, who lay cables in hard-to-reach places and then install, validate, and maybe reconfigure the devices in person. Would IT teams do all that for a startup's unproven product after they'd already installed their network? Our sensors needed to be extremely easy to deploy – more like plugging in a toaster than setting up a network.
+**2. Zero-touch deployment:** Installing new networking devices is a major project. Engineers often pre-configure devices and ship them to local technicians, who lay cables in hard-to-reach places and then install, validate, and maybe reconfigure the devices in person. Would IT teams do all that for a startup's unproven product? Our sensors needed to be extremely easy to deploy – more like plugging in a toaster than setting up a network.
 
 At that point, prospective customers were mostly unconvinced. "Easy to use and deploy? We've heard that one before..." Others told us they wanted more complexity and flexibility, not simplicity.
 
@@ -41,9 +43,9 @@ Competitors now imitate it, down to our colors and formatting.
 ![The dashboard on a laptop: a row of green smiley faces](img/dashboard.png)
 *Dashboard reimagined: ultra-simple to learn and use.*
 
-We also asked ourselves: what would be the simplest and most awesome way to deploy sensors? Mail the sensor to a location, have someone plug it into power... and then it magically configures itself.
+We also asked ourselves: what would be the simplest and most awesome way to deploy sensors? Mail the sensor to a location, have someone plug it into power... and then it configures itself.
 
-We worked backwards from the experience we'd defined. Each sensor had a cellular modem. We pre-installed SIM cards and managed connectivity ourselves: harder for us, but easier for customers. Adhesive backing meant tool-free mounting.
+We worked backwards from that North Star experience. Each sensor had a cellular modem. We pre-installed SIM cards and managed connectivity ourselves: harder for us, but easier for customers. Adhesive backing meant tool-free mounting.
 
 ### Onto something
 
@@ -56,6 +58,8 @@ In 2019 sales grew 1,800%. By 2020 our sensors were executing almost half a bill
 
 ### New sensors, new decisions
 
+In 2018 we joined Aruba and became Aruba User Experience Insight (UXI).
+
 To build our first sensor in record time, we'd used components that locked us into one-sided relationships with suppliers – a reasonable trade-off for a scrappy startup. Newly armed with Aruba's scale and supply chain, we made redesigning the electronics a priority. We launched a project to create new sensors: the G-Series.
 
 But why stop at the electronics? We dug into feedback from existing customers and potential customers: what were their underlying problems? Which solutions would have the biggest impact?
@@ -64,7 +68,7 @@ Our analysis led to three major decisions:
 
 First, we'd double down on the simplicity and ease of installation that customers loved about our first sensor. That meant developing more mounting options.
 
-Second, we'd build two new sensor models, including one without expensive cellular connectivity – ideal for areas without coverage or for "densifying" large campus deployments – while somehow keeping the same zero-touch deployment we'd pioneered using cellular.
+Second, we'd build two new sensor models, including one without expensive cellular connectivity – ideal for areas without coverage or for "densifying" large campus deployments – while _somehow_ keeping the same zero-touch deployment we'd pioneered using cellular.
 
 Third, we'd rethink how the sensor looked, so that it blended into more environments.
 
@@ -165,7 +169,7 @@ Every Tuesday morning we met in Bould's airy studio to review the latest work an
 ![Bould Design's studio: glass-walled meeting rooms under a high white ceiling](img/bould-studio.jpg)
 *Bould Design's studio, where we worked together every Tuesday morning for months.*
 
-The sessions could be thrillingly creative and productive. There were new designs to consider, mockups to debate, 3D prints to test. In our small group it felt OK to suggest even crazy ideas. Sometimes someone might riff on what seemed like a bad idea to make it a better one.
+The sessions were thrillingly creative and productive. There were new designs to consider, mockups to debate, 3D prints to test. In our small group it felt OK to suggest even crazy ideas. Often someone riffed on what seemed like a bad idea to make it a better one.
 
 Later that morning we'd sync up with the broader UXI and Aruba teams working on hardware, software, logistics, compliance, and more. Dozens of people. That night we'd sync up with our manufacturing partners in China and Taiwan. We could make a design decision in the morning and have the whole global team discuss it, refine it, and get on the same page within 12 hours.
 
@@ -181,11 +185,11 @@ He took the sensor out and turned it over in his hands. He didn't say anything f
 
 ## 3. Zero-touch deployment, take two
 
-When our previous sensor powers on for the first time, it uses cellular connectivity to automatically download its configuration from the UXI cloud – for example, the name and password of the Wi-Fi network it needs to test. It is true zero-touch deployment. It feels like magic, but it is expensive to implement.
+When our previous sensor powers on for the first time, it uses cellular connectivity to automatically download its configuration from the UXI cloud – for example, the name and password of the Wi-Fi network it needs to test. It is true zero-touch deployment, but it is expensive.
 
 ### Hard constraint
 
-We'd decided to build two G-Series sensor variants. Both would have Wi-Fi and Ethernet. The "C" variant (for cellular) would have LTE as well; the "E" variant (for Ethernet) would not.
+We'd decided to build two G-Series sensor variants. Both would have Wi-Fi and Ethernet. The "C" variant (for cellular) would also have LTE; the "E" variant (for Ethernet) would not.
 
 Both variants had to have zero-touch deployment. The "C" variant would use LTE to download its configuration automatically. We had hoped the "E" variant would use Ethernet to do the same.
 
@@ -195,7 +199,7 @@ Unfortunately, our hopes did not survive contact with reality:
 - Even if the sensor can connect to the wired network, many organizations restrict access to cloud services – including ours – in the name of security.
 - Many organizations don't have Ethernet ports available at all for new devices.
 
-We finally accepted that "E" variant sensors couldn't rely on Ethernet connectivity. How then could they download their configuration with zero touch? The sensor needed the Wi-Fi password to get online, and it needed to be online to get the Wi-Fi password.
+We finally accepted that "E" variant sensors couldn't rely on Ethernet connectivity for setup. But how could they download their configuration? The sensor needed the Wi-Fi password to get online, and it needed to be online to get the Wi-Fi password.
 
 ![A G-Series sensor mounted on a wall beside a glass door](img/ux-g5e.jpg)
 *The UX-G5E, the "E" variant: no cellular modem, and here no Ethernet cable either.*
@@ -209,18 +213,18 @@ We rejected all of them, including:
 - Having installers pre-configure sensors using an unrestricted Ethernet connection. Rejected: the whole point of zero-touch deployment is to avoid this. Imagine having to unbox 1,000 new sensors, connect and configure them, package them up again, and ship them around the world, all while keeping track of which sensors go where.
 - Having installers create a temporary, specially named Wi-Fi network – for example, using their phone as a hotspot – that sensors are programmed to connect to. Rejected: a potential security risk.
 - Embedding a mechanism in Aruba's access point software that automatically detects and configures sensors. Pretty cool... but rejected: UXI should offer a great experience on any network – Aruba or otherwise.
-- Starting the sensor in "soft AP" mode, where it broadcasts its own Wi-Fi network, and having installers connect their phones to it. Alexa and other home products take this approach. Rejected: doing this hundreds of times would not be fun.
+- Starting the sensor in "soft AP" mode, where it broadcasts its own Wi-Fi network, and having installers connect their phones to it. Alexa and other home products take this approach. Rejected: doing this hundreds or thousands of times would be brutal.
 - Using an app to actively pair with a sensor via Bluetooth and transfer the configuration. Similarly rejected: pairing can be frustrating and time-consuming.
 
 We were stumped and time was running out. We started reconsidering rejected options.
 
-Nothing felt right. Exasperated, my co-founder Ross and I kept coming back to the same idea, and we couldn't shake it: "You should just be able to open an app, walk around – no pairing – and sensors should set themselves up!"
+Nothing felt right. I couldn't let go of an idea: "You should just be able to open an app, walk to the sensors and – with no pairing – they should magically set themselves up."
 
-We both knew this would be the right user experience, even though we didn't know how to achieve it. We refocused our efforts on solving for this specific experience.
+We all knew this would be an amazing user experience, even though we didn't know how to achieve it. We refocused our efforts on solving for this specific experience.
 
 ### End-to-end encryption
 
-Within this more constrained problem, the team felt even freer to experiment: one of our mad scientists prototyped sending data via a rapidly flashing smartphone screen to a light sensor attached to the device. Eventually we homed in on an overlooked piece of Bluetooth functionality.
+Within this more constrained problem, the team felt even freer to experiment: one of our engineers even prototyped sending data via a rapidly flashing smartphone screen to a light sensor attached to the device. Eventually we homed in on an overlooked piece of Bluetooth functionality.
 
 Many of us are familiar with Bluetooth "pairing", which usually asks the user to confirm or type a code to establish a trusted, encrypted link between two devices – for example, a phone and a car. But Bluetooth Low Energy (BLE) also allows a more public, unencrypted way of communicating, which can be initiated via software on a phone and doesn't require any user input.
 
@@ -228,21 +232,19 @@ We initially didn't even consider BLE without pairing, because the communication
 
 Because we controlled all the software involved – on the sensor, in the app, and in the cloud – we could encrypt the data ourselves, all the way from the cloud to the sensor and back. The phone only had to pass it along.
 
-The net result kept the configuration private, just as pairing would have, but without the need for user input. In other words, zero touch. Well, almost: someone still has to open the app and walk around. We got to work on the app.
+The configuration stayed as private as it would with pairing, and the installer never had to type or confirm anything. Someone still has to open the app and walk around, so it isn't quite zero touch. It's close. We got to work on the app.
 
 ### Magic
 
 With just a few weeks until mass production, I powered on the latest "E" variant sensor, logged into the new Aruba UXI app, and placed my phone on the desk.
 
-Within about 10 seconds, the app found my sensor, authenticated it, and showed that it had configuration settings in the cloud. I'd set them on the UXI dashboard earlier that day.
+The app quickly found my new sensor, authenticated it, and began the setup. A progress bar appeared as the app transferred the encrypted configuration to the sensor. A few seconds later, a celebration animation popped across the screen.
 
-A progress bar appeared. The app was downloading the encrypted configuration and transferring it to the sensor. A few seconds later, a celebration animation popped across the screen. The sensor had used the new configuration to connect to Wi-Fi successfully.
-
-From opening the app, it took 46 seconds for the sensor to come online. It felt like magic.
+From opening the app, it took less than a minute for the sensor to come online. It felt like magic.
 
 ![The Aruba UXI app on a phone, setting up a sensor](img/app-setup.gif)
 
-A simple user experience usually requires a lot of effort and complexity beneath the surface. Even the animation took dozens of tweaks before it finally felt right.
+A simple user experience usually requires a lot of effort and complexity beneath the surface: this one took careful choreography between hardware, firmware, device software, cloud software, and a new app, with close attention to detail everywhere. Even the animation took dozens of tweaks before it finally felt right.
 
 ## 4. What's in a box?
 
@@ -281,7 +283,7 @@ You can draw a straight line from our early aspirations at Cape to these new sen
 
 I see a pattern playing out, again and again, in our approach to the design challenges we've tackled:
 
-1. Figure out which problems, if solved, would have the biggest impact for customers.
+1. Figure out the experience you want customers to have. That focuses you on the right problems.
 2. Forget about what competitors are doing. Their thinking will constrain yours.
 3. Explore. Seemingly impossible ideas can help you think about the problem differently.
 4. Don't settle for your first solution. Will people only like it, or will they love it?
@@ -295,3 +297,5 @@ Designing and building the new G-Series sensors took tens of thousands of hours 
 *Aruba UXI G-Series sensor.*
 
 I'm grateful for and proud of their drive to leave no question unasked, no idea unconsidered, and no assumption unchallenged – and above all how much they care about making the best products they can.
+
+> I wrote this in 2020 for the Aruba blog, when I led product, design, engineering, and sales for Aruba User Experience Insight (formerly Cape Networks, the company I co-founded). Aruba has since removed its older posts, so I've restored this one here, with the original images and an edit for length.

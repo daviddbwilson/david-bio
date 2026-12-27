@@ -6,17 +6,17 @@ article.md is the text of the post and the file to edit; index.html is generated
 The page copies the look of ../how-i-made-takeoff/ (same colours, fonts and four text sizes) and has no
 dependencies beyond the two web fonts. Needs macOS `sips` to read image sizes.
 
-The markdown it understands is only what the post uses: one "> " note, #/##/### headings, paragraphs,
-"- " and "1. " lists, **bold**, [links](url), and an image line optionally followed by a *caption* line.
+The markdown it understands is only what the post uses: one "> " note (shown at the foot of the page), #/##/### headings, paragraphs,
+"- " and "1. " lists, **bold**, _italic_, [links](url), and an image line optionally followed by a *caption* line.
 An image whose file ends in .mp4 becomes a silent looping video with img/<name>-poster.jpg as its still.
 """
 import html, pathlib, re, subprocess
 
 here = pathlib.Path(__file__).parent
 URL = "https://david.bio/blog/aruba-sensors/"
-DESCRIPTION = ("How we designed the Aruba G-Series sensors: a shape chosen for its antennas, a status light that took months, "
-               "no vents, and setup over Bluetooth in 46 seconds. Written in 2020.")
-META = "First published 2020 · 17 min read"
+DESCRIPTION = ("Our customers had just installed a network, and we wanted them to install more equipment to tell them how well "
+               "they're doing. It had to be ridiculously easy. How we designed the Aruba sensors, written in 2020.")
+META = "First published on the Aruba blog in 2020 · 17 min read"
 OG_IMAGE = "img/hero.jpg"
 # How wide each picture runs. Anything not listed sits in the 680px reading column.
 WIDE = {"hero.jpg", "environments.jpg", "directions.jpg", "one-week.jpg", "vents.jpg", "pcb-placement.jpg"}   # 960px
@@ -33,6 +33,7 @@ def size(name):
 def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w/])_([^_\s][^_]*)_(?!\w)", r"<em>\1</em>", t)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
     return t
 
