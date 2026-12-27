@@ -111,6 +111,12 @@ footer.col ~ .more{margin-top:88px}                                  /* Takeoff:
   mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 16%,#000 84%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect;
 }
+/* A clip that takes over the whole tile while it plays (moments from the launch video). It is as wide as the tile
+   and hangs from the top, so its sides are never cut off; its foot melts into the tile's colour, under the words. */
+.more .clip{position:absolute;inset:0;background:var(--tone);opacity:0;transition:opacity .35s ease}
+.more .clip video{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;-webkit-mask-image:linear-gradient(#000 50%,transparent 72%);mask-image:linear-gradient(#000 50%,transparent 72%)}
+.more .clip::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;pointer-events:none;background:linear-gradient(0deg,var(--tone) 32%,color-mix(in srgb,var(--tone) 90%,transparent) 50%,color-mix(in srgb,var(--tone) 50%,transparent) 74%,transparent)}
+.more .plate.playing .clip{opacity:1}
 /* The Play tile's picture is a sheet of white paper: it sits whole at the top, and the words go under it. */
 .more .sm.paper .art::after{display:none}
 .more .sm.paper .copy{bottom:18px}

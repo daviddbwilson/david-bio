@@ -19,7 +19,7 @@ returning visitors keep the copy their browser cached.
 import html, pathlib, re, subprocess, sys
 
 here = pathlib.Path(__file__).parent
-V = "20261226"                      # cache version for more.css, more.js and the font file
+V = "20261227"                      # cache version for more.css, more.js and the font file
 CARDS = "../../assets/cards/"       # the home page's card pictures, reused
 MORE = "../../assets/more/"         # pictures made for the billboards
 
@@ -73,7 +73,7 @@ TILES = {t["id"]: t for t in [
          alt="Takeoff's title card: 'a short story about takeoff' handwritten above a pencil sketch of a small round probe."),
     dict(id="gda", url="https://hex.tech/blog/introducing-generative-data-apps/", kind="Blog post", icon="post",
          title="My first product launch at Hex", sub="Generative data apps: prototype to launch in two months.",
-         img=CARDS + "07-hex-gda-title-card.webp", ar=1.918, tone="#1b1819", cls="fitw words",
+         img=CARDS + "07-hex-gda-title-card.webp", clip=MORE + "gda-moments.mp4", ar=1.918, tone="#1b1819", cls="fitw words",
          alt="Title card from the Hex launch video: Introducing Generative Data Apps."),
     dict(id="evals", url="https://hex.tech/blog/we-used-evals-to-improve-ai-feature/", kind="Blog post", icon="post",
          title="Wrong AI edits, from 21% to 3%", sub="How 1,800 evals fixed a Hex AI feature.",
@@ -111,9 +111,13 @@ def style(p):
 
 
 def picture(p, event=""):
-    video = f'<video src="{p["video"]}" muted loop playsinline preload="none" aria-hidden="true"></video>' if p.get("video") else ""
+    # "video" plays in place of the picture, inside its frame. "clip" takes over the whole tile instead
+    # (for a picture that sits inset, like the launch title card).
+    tag = '<video src="{}" muted loop playsinline preload="none" aria-hidden="true"></video>'
+    video = tag.format(p["video"]) if p.get("video") else ""
+    clip = f'<div class="clip">{tag.format(p["clip"])}</div>' if p.get("clip") else ""
     return (f'<div class="art"><div class="pic"><div class="zoom"><img src="{p["img"]}" alt="{esc(p["alt"])}" loading="lazy" decoding="async">'
-            f'{video}</div>{event}</div></div>')
+            f'{video}</div>{event}</div>{clip}</div>')
 
 
 def billboard(p):
@@ -158,7 +162,7 @@ def grid(current):
 for name in ("more.css", "more.js"):
     assert (here / name).exists(), name
 for p in POSTS + list(TILES.values()):
-    for key in ("img", "video"):
+    for key in ("img", "video", "clip"):
         if p.get(key):
             assert (here / "x" / p[key]).resolve().exists(), f'{p["id"]}: missing {p[key]}'
 block = re.compile(re.escape("<!-- more:start") + r".*?" + re.escape(END), re.S)
