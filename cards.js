@@ -225,12 +225,17 @@ window.DB_CARDS = {
         badge: "Blog post",
         icon: "post",
         caption: "Used 1,800 evals to cut wrong AI edits from 21% to 3%",
-        // The post's header image.
-        image: "assets/cards/08-hex-evals-header.webp",
+        // Cut from the first animation in the post (blog/cut_evals_clip.py): it
+        // shows what an "AI edit" is, and the caption says how often they went
+        // wrong. The chart's title sits in the top left corner.
+        image: "assets/cards/08-hex-evals-edit.webp",
+        video: "assets/cards/08-hex-evals-edit.mp4",
         width: 800,
-        height: 495,
-        tone: "#1d1320",
-        alt: "The evals post's header: a mountain road of switchbacks on a purple background",
+        height: 500,
+        tone: "#fcfcfc",
+        light: true,
+        badgeAt: "bottom",
+        alt: "A line chart of revenue by plan. In the clip, 'make the Enterprise line green' is typed into a box under the chart, and the blue Enterprise line turns green.",
     },
     // No caption: the picture carries its own title. The video is the game's
     // portrait trailer, cut down and silent; the image is its first frame,
