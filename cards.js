@@ -92,7 +92,7 @@ window.DB_CARDS = {
     // slowly in), then its status light changing colour. Under ten seconds,
     // and the last frame runs into the first.
     sensors: {
-        url: "/blog/making-network-monitoring-ridiculously-easy/",
+        url: "/blog/designing-aruba-uxi-sensors/",
         badge: "Blog post",
         icon: "post",
         caption: "How we made network monitoring feel simple",

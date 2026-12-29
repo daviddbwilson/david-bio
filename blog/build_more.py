@@ -10,8 +10,8 @@ This script rewrites what is between them, so edit the words, pictures and order
 posts. A new post needs the two markers pasted where the grid should go (after the article, outside any
 element whose links or paragraphs are styled), an entry in POSTS, and an entry in PAGES.
 
-The sensors post is itself generated, so its block lives in making-network-monitoring-ridiculously-easy/page.template.html and this
-script runs making-network-monitoring-ridiculously-easy/build.py afterwards.
+The sensors post is itself generated, so its block lives in designing-aruba-uxi-sensors/page.template.html and this
+script runs designing-aruba-uxi-sensors/build.py afterwards.
 
 Styles are in more.css and the hover and scroll-in are in more.js. Change either and bump V below, or
 returning visitors keep the copy their browser cached.
@@ -39,7 +39,7 @@ ICONS = {
 #   ox, oy             the point the slow push-in heads for while the billboard is pointed at
 #   event              the post's own small animation, drawn over the picture (see "Each post's own small event" in more.css)
 POSTS = [
-    dict(id="sensors", url="/blog/making-network-monitoring-ridiculously-easy/",
+    dict(id="sensors", url="/blog/designing-aruba-uxi-sensors/",
          title="What it took to make network monitoring ridiculously easy",
          dek="Strong opinions about white light, fluted columns and molded cardboard.", meta="17 min read",
          img=MORE + "sensors-office.webp", ar=2, tone="#e6e6e8", light=True, fx="100%", fy="50%", ox="73%", oy="62%",
@@ -95,7 +95,7 @@ TILES = {t["id"]: t for t in [
 
 # Which file holds each post's block.
 PAGES = {
-    "sensors": "making-network-monitoring-ridiculously-easy/page.template.html",
+    "sensors": "designing-aruba-uxi-sensors/page.template.html",
     "takeoff": "how-i-made-takeoff-interactive-story/index.html",
     "agents": "building-reliable-persistent-ai-agents/index.html",
 }
@@ -172,4 +172,4 @@ for post, rel in PAGES.items():
     assert len(block.findall(text)) == 1, f"{rel}: expected exactly one more:start … more:end block"
     f.write_text(block.sub(lambda m: grid(post), text))
     print("wrote", rel)
-subprocess.run([sys.executable, str(here / "making-network-monitoring-ridiculously-easy" / "build.py")], check=True)
+subprocess.run([sys.executable, str(here / "designing-aruba-uxi-sensors" / "build.py")], check=True)

@@ -13,9 +13,12 @@ An image whose file ends in .mp4 becomes a silent looping video with img/<name>-
 import html, pathlib, re, subprocess
 
 here = pathlib.Path(__file__).parent
-URL = "https://david.bio/blog/making-network-monitoring-ridiculously-easy/"
+URL = "https://david.bio/blog/designing-aruba-uxi-sensors/"
 DESCRIPTION = ("Our customers had just installed a network, and we wanted them to install more equipment to tell them how well "
-               "they're doing. It had to be ridiculously easy. How we designed the Aruba sensors, written in 2020.")
+               "they're doing. It had to be ridiculously easy. How we designed the Aruba UXI sensors, written in 2020.")
+# The browser tab and search-result title: the post's title plus its subject, which the title alone never names.
+# The headline on the page and on share cards stays the title from article.md.
+SEARCH_SUFFIX = ": designing the Aruba UXI sensors"
 META = "First published on the Aruba blog in 2020 · 17 min read"
 OG_IMAGE = "img/hero.jpg"
 # How wide each picture runs. Anything not listed sits in the 680px reading column.
@@ -77,7 +80,7 @@ assert note and title, "article.md needs a '> ' note and a '# ' title"
 
 t = html.escape(title, quote=True)
 page = (here / "page.template.html").read_text()
-for key, value in {"TITLE": t, "DESCRIPTION": html.escape(DESCRIPTION, quote=True), "URL": URL, "OG_IMAGE": URL + OG_IMAGE,
+for key, value in {"SEARCH_TITLE": t + html.escape(SEARCH_SUFFIX, quote=True), "TITLE": t, "DESCRIPTION": html.escape(DESCRIPTION, quote=True), "URL": URL, "OG_IMAGE": URL + OG_IMAGE,
                    "NOTE": note, "META": META, "BODY": "\n\n".join(body)}.items():
     assert "{{" + key + "}}" in page, key
     page = page.replace("{{" + key + "}}", value)

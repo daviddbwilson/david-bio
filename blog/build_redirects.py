@@ -16,7 +16,8 @@ import html, pathlib, re
 here = pathlib.Path(__file__).parent
 SITE = "https://david.bio"
 MOVED = {
-    "aruba-sensors": "making-network-monitoring-ridiculously-easy",
+    "aruba-sensors": "designing-aruba-uxi-sensors",
+    "making-network-monitoring-ridiculously-easy": "designing-aruba-uxi-sensors",
     "reliable-background-agents": "building-reliable-persistent-ai-agents",
     "how-i-made-takeoff": "how-i-made-takeoff-interactive-story",
 }
