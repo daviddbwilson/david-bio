@@ -40,7 +40,8 @@
  *              seconds        How long one loop takes.
  *   width, height  The image's pixel size, so the card is the right shape
  *            before the image has loaded.
- *   tone     A dark colour taken from the bottom edge of the image. The image
+ *   tone     A colour taken from the bottom edge of the image, usually dark
+ *            (a pale one gets dark caption words). The image
  *            fades into it so the caption stays readable.
  *   focus    Optional. Which part of the image to keep when it has to be
  *            cropped (the drawer crops tall images), as a CSS object-position
@@ -180,8 +181,9 @@ window.DB_CARDS = {
     },
     gda: {
         url: "https://hex.tech/blog/introducing-generative-data-apps/",
-        badge: "Blog post",
-        icon: "post",
+        badge: "Launch video & post",
+        icon: "video",
+        action: "Watch the launch video",
         caption: "My first product launch at Hex",
         // Moments from the launch video: Olivia and me on the sofa, then the
         // charts building (blog/cut_gda_clip.py cuts it, with "card"). The
@@ -238,6 +240,7 @@ window.DB_CARDS = {
         badge: "Play",
         icon: "game",
         action: "Play Takeoff",
+        caption: "5–10 minutes, with sound on!",
         image: "assets/cards/12-takeoff-trailer.webp",
         video: "assets/cards/12-takeoff-trailer.mp4",
         width: 600,
@@ -252,7 +255,7 @@ window.DB_CARDS = {
         url: "/blog/how-i-made-takeoff/",
         badge: "Blog post",
         icon: "post",
-        caption: "Six evenings, and a joy to make",
+        caption: "Six evenings, my piano, and lots of fun",
         // A figure from the post: the first four pictures on the autopilot's
         // contact sheet.
         image: "assets/cards/13-takeoff-autopilot.webp",

@@ -523,6 +523,13 @@ button:focus-visible {
     text-wrap: balance;
 }
 
+/* A pale tone under the caption (set by card-preview.js from the card's
+   tone): the words go dark, and lose the shadow that white words need. */
+.preview-figure.tone-light .preview-caption {
+    color: #21201c;
+    text-shadow: none;
+}
+
 /* No caption: just the picture, with nothing faded or added below it. */
 .preview-figure.no-caption {
     padding-bottom: 0;

@@ -226,6 +226,14 @@
         );
     }
 
+    // Whether a "#rrggbb" tone is pale enough that white words would vanish on it.
+    function isPale(tone) {
+        var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(tone || "");
+        if (!m) return false;
+        var r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b > 160;
+    }
+
     // Put a card's image, badge and caption into a figure.
     function fill(root, card, onResize) {
         var figure = root.querySelector(".preview-figure");
@@ -240,6 +248,8 @@
         figure.classList.toggle("no-image", !card.image);
         figure.classList.toggle("no-caption", !words);
         figure.classList.toggle("on-light", Boolean(card.light));
+        // A pale tone (Takeoff's white paper) needs dark words on it.
+        figure.classList.toggle("tone-light", isPale(card.tone));
         figure.classList.toggle("full-bleed", Boolean(card.fullBleed));
         figure.classList.toggle(
             "badge-bottom",

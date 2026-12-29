@@ -9,7 +9,7 @@ I started out modding video games in 9th grade, before I could code. I've since 
 
 I joined [Hex](https://hex.tech) in early 2026 to reimagine how we build dashboards. I took our [generative data apps](https://hex.tech/blog/introducing-generative-data-apps/) from first prototype to launch in two months, including building the evals. Since then I've worked on the last mile: the AI builds the app, but people still need [precise control](https://hex.tech/blog/generative-chart-controls/) over [the details](https://hex.tech/blog/we-used-evals-to-improve-ai-feature/). I also hold the somewhat dubious distinction of being the company's top AI spender.
 
-I also work on personal projects. A fun recent one is [Takeoff](https://takeoff.david.bio/), a short interactive story. I wrote about [how I made it](https://david.bio/blog/how-i-made-takeoff/). Another plays movies on an e-ink screen at my desk, [one frame a minute](https://github.com/daviddbwilson/vsmp).
+I also work on personal projects. A fun recent one is [Takeoff](https://takeoff.david.bio/), an interactive short story. I wrote about [how I made it](https://david.bio/blog/how-i-made-takeoff/). Another plays movies on an e-ink screen at my desk, [one frame a minute](https://github.com/daviddbwilson/vsmp).
 
 I'm from Cape Town and have lived on four continents. I now live in San Francisco with my wife and two kids.
 
@@ -31,10 +31,10 @@ Each of these links shows a preview picture with a short caption and a badge on 
 | agents | Blog post | Before OpenClaw. Early is still wrong :( |
 | project | Talk (video) | LinkedIn Rewind. Idea to production in four days. |
 | Hex | Website (button: "Visit Hex website") | none (the picture carries Hex's headline, "The Analytics platform for humans and agents", and nine customer logos) |
-| generative data apps | Blog post | My first product launch at Hex (a looping silent clip from the launch video: David talking, with Olivia beside him on the sofa, then a bar chart building, a revenue figure counting up, Olivia talking, a heatmap filling in) |
+| generative data apps | Launch video & post (button: "Watch the launch video") | My first product launch at Hex (a looping silent clip from the launch video: David talking, with Olivia beside him on the sofa, then a bar chart building, a revenue figure counting up, Olivia talking, a heatmap filling in) |
 | precise control | Blog post (button: "Read Olivia's post") | Agent-built apps, with (customizable!) point-and-click controls; the hover card drops "with" to fit (a looping silent demo clip from the post plays) |
 | the details | Blog post | Used 1,800 evals to cut wrong AI edits from 21% to 3% |
-| Takeoff | Play | none (a looping silent trailer plays) |
-| how I made it | Blog post | Six evenings, and a joy to make (the picture drifts across the autopilot's contact sheet) |
+| Takeoff | Play | 5–10 minutes, with sound on! (a looping silent trailer plays) |
+| how I made it | Blog post | Six evenings, my piano, and lots of fun (the picture drifts across the autopilot's contact sheet) |
 | one frame a minute | Code (button: "See the code") | Reliving Dune, very slowly (a looping silent clip pushes slowly in on the screen) |
 | wife and two kids (no underline) | none (picture only, not a link) | Trick or treat 🃏 |

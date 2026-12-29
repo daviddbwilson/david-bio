@@ -19,7 +19,7 @@ returning visitors keep the copy their browser cached.
 import html, pathlib, re, subprocess, sys
 
 here = pathlib.Path(__file__).parent
-V = "20261229c"                      # cache version for more.css, more.js and the font file
+V = "20261229d"                      # cache version for more.css, more.js and the font file
 CARDS = "../../assets/cards/"       # the home page's card pictures, reused
 MORE = "../../assets/more/"         # pictures made for the billboards
 
@@ -50,7 +50,7 @@ POSTS = {p["id"]: p for p in [
          event='<i class="fx fx-led" aria-hidden="true"></i>',
          alt="A slim white sensor on the wall of a bright office."),
     dict(id="takeoff", url="/blog/how-i-made-takeoff/", play="https://takeoff.david.bio/", where="Personal project", rel="",
-         title="Takeoff, a short interactive story", play_meta="5–10 min", read="How I made it in six evenings",
+         title="Takeoff, an interactive short story", play_meta="5–10 min", read="How I made it in six evenings",
          img=MORE + "takeoff-paper.webp", ar=1.7778, tone="#ebe6d8", light=True, fx="60%", fy="50%", ox="49%", oy="50%",
          event='<i class="fx fx-ping" aria-hidden="true"></i><i class="fx fx-ping b" aria-hidden="true"></i>',
          alt="The game's first room, sketched in pencil on cream paper: a small round drone among docking clamps."),
