@@ -598,6 +598,7 @@
     var sheetHeight = 0;
     var lift = 0; // px the page slides up to keep the tapped word in view
     var pageShift = 0; // the page's current vertical offset, in px
+    var pinnedTop = 0; // how far the pinned page is scrolled (see placePinnedPage)
 
     // "Watch demo", "Read blog post": what the button will do.
     function actionLabel(card) {
@@ -775,10 +776,14 @@
     // the new one arrives from the other, as if they sat in a row.
     function swapTo(el, step) {
         function show() {
-            // Bring the new word into view if it is above the screen. (One
-            // below it is handled by openDrawer, which slides the page up.)
+            // Bring the new word onto the screen if it is above or below it.
+            // (openDrawer then slides the page up to clear the sheet.) The
+            // page has to be scrolled, not just slid: where it is scrolled to
+            // is where the reader is left when the sheet closes.
             var above = restingTop(el) - 32;
-            if (above < 0) page.scrollTop += above;
+            var below = restingBottom(el) - (window.innerHeight - 32);
+            if (above < 0) placePinnedPage(pinnedTop + above);
+            else if (below > 0) placePinnedPage(pinnedTop + below);
             openDrawer(el);
         }
         if (reduceMotion.matches) {
@@ -837,15 +842,33 @@
         return (bottom - pageShift) / RECEDE_SCALE;
     }
 
-    // Pin the page in place as a screen-sized layer, so it can be pushed back
-    // as one piece and cannot scroll under the sheet.
+    // Scroll the pinned page to here, and size it to run from the top of the
+    // screen to the end of the document, not just to the bottom of the screen.
+    // Keeping a word clear of the sheet slides the whole layer up (see
+    // openDrawer), and a layer only one screen tall brought its own cut-off
+    // bottom edge up into view, with the rest of the paragraph missing below.
+    //
+    // A layer that reaches the end of the document has nowhere to scroll to,
+    // so it is made one screen tall first. And if the text rewraps shorter
+    // (the phone is turned), the browser drags its scroll position back
+    // towards the top, which is why the position is also kept in pinnedTop.
+    function placePinnedPage(top) {
+        page.style.height = window.innerHeight + "px";
+        page.scrollTop = top;
+        pinnedTop = page.scrollTop;
+        page.style.height =
+            Math.max(window.innerHeight, page.scrollHeight - pinnedTop) + "px";
+    }
+
+    // Pin the page in place as one layer, so it can be pushed back as one
+    // piece and cannot scroll under the sheet.
     function pinPage() {
         if (receded) return;
         var scrolled = window.scrollY;
         page.style.height = window.innerHeight + "px";
         root.classList.add("sheet-open");
         page.classList.add("is-receded");
-        page.scrollTop = scrolled;
+        placePinnedPage(scrolled);
         receded = true;
     }
 
@@ -1031,9 +1054,9 @@
         lastWidth = window.innerWidth;
         if (!receded) return;
         // Phones resize when their toolbars show and hide: keep the pinned
-        // page as tall as the screen. A change of width means the phone was
-        // turned, or the window is now on a mouse: start again.
-        page.style.height = window.innerHeight + "px";
+        // page at least as tall as the screen. A change of width means the
+        // phone was turned, or the window is now on a mouse: start again.
+        placePinnedPage(pinnedTop);
         if (active && (turned || useCard())) closeDrawer();
     });
 

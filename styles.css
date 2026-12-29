@@ -794,8 +794,8 @@ html:not(.sheet-open) .preview-edge {
     color: #fff;
 }
 
-/* Behind the sheet: the page is pinned as a screen-sized layer, shrinks back
-   and dims. card-preview.js sets the transform and the scrim's opacity. */
+/* Behind the sheet: the page is pinned as one layer, from the top of the
+   screen to the end of the document, shrinks back and dims. card-preview.js sets the transform and the scrim's opacity. */
 html.sheet-open,
 html.sheet-open body {
     overflow: hidden;
