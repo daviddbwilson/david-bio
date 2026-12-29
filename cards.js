@@ -125,22 +125,31 @@ window.DB_CARDS = {
         badge: "Demo",
         icon: "video",
         caption: "Instant data exploration to stay in flow",
-        image: "assets/cards/02-neon-canvas.webp",
+        // Two moments from my demo recording (blog/cut_neon_clip.py). The
+        // image is the clip's first frame.
+        image: "assets/cards/02-neon-demo.webp",
+        video: "assets/cards/02-neon-demo.mp4",
         width: 800,
-        height: 547,
+        height: 548,
         tone: "#1f1c14",
-        alt: "Neon: a bar chart of sales by state, with one filter highlighted in pink across every other chart",
+        // The charts' titles are in the top left corner.
+        badgeAt: "bottom",
+        alt: "Neon: a summary of a sales table as a grid of small charts, with one filter picked out in pink across all of them. In the clip a field is dragged onto the canvas and becomes a bar chart, then a range dragged on one chart lights up the matching share of every other in pink.",
     },
     hunch: {
         url: "https://x.com/Scobleizer/status/1784743064541757913",
         badge: "Demo",
         icon: "video",
         caption: "Our canvas for chaining AI models won Latent Space’s AI UX award",
+        // The video is the old hunch.tools hero: it starts on the whole canvas
+        // (the image), then follows the work block by block and pulls back
+        // out to where it began, so the loop has no jump.
         image: "assets/cards/03-hunch-canvas.webp",
+        video: "assets/cards/03-hunch-canvas.mp4",
         width: 800,
         height: 547,
         tone: "#1a1a1a",
-        alt: "The Hunch canvas: a meeting video flows through transcription and summary blocks into a finished product brief",
+        alt: "The Hunch canvas: a meeting video flows through transcription and summary blocks into a finished product brief. The clip moves in and follows the work from block to block, then pulls back out.",
     },
     agents: {
         url: "/blog/building-reliable-persistent-ai-agents/",
@@ -225,17 +234,12 @@ window.DB_CARDS = {
         badge: "Blog post",
         icon: "post",
         caption: "Used 1,800 evals to cut wrong AI edits from 21% to 3%",
-        // Cut from the first animation in the post (blog/cut_evals_clip.py): it
-        // shows what an "AI edit" is, and the caption says how often they went
-        // wrong. The chart's title sits in the top left corner.
-        image: "assets/cards/08-hex-evals-edit.webp",
-        video: "assets/cards/08-hex-evals-edit.mp4",
+        // The post's header image.
+        image: "assets/cards/08-hex-evals-header.webp",
         width: 800,
-        height: 500,
-        tone: "#fcfcfc",
-        light: true,
-        badgeAt: "bottom",
-        alt: "A line chart of revenue by plan. In the clip, 'make the Enterprise line green' is typed into a box under the chart, and the blue Enterprise line turns green.",
+        height: 495,
+        tone: "#1d1320",
+        alt: "The evals post's header: a mountain road of switchbacks on a purple background",
     },
     // No caption: the picture carries its own title. The video is the game's
     // portrait trailer, cut down and silent; the image is its first frame,
