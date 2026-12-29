@@ -125,16 +125,17 @@ window.DB_CARDS = {
         badge: "Demo",
         icon: "video",
         caption: "Instant data exploration to stay in flow",
-        // Two moments from my demo recording (blog/cut_neon_clip.py). The
-        // image is the clip's first frame.
-        image: "assets/cards/02-neon-demo.webp",
-        video: "assets/cards/02-neon-demo.mp4",
+        // Cut from my demo recording (blog/cut_neon_clip.py): one filter,
+        // followed from the chart it is made on to a new one. The image is
+        // the clip's first frame.
+        image: "assets/cards/02-neon-demo.webp?v=2",
+        video: "assets/cards/02-neon-demo.mp4?v=2",
         width: 800,
         height: 548,
         tone: "#1f1c14",
-        // The charts' titles are in the top left corner.
+        // The chart's title is in the top left corner.
         badgeAt: "bottom",
-        alt: "Neon: a summary of a sales table as a grid of small charts, with one filter picked out in pink across all of them. In the clip a field is dragged onto the canvas and becomes a bar chart, then a range dragged on one chart lights up the matching share of every other in pink.",
+        alt: "Neon: a bar chart of records per state beside a summary of deliveries, with one filter picked out in pink across all of them. In the clip a range is dragged on one small chart and its neighbours turn pink, then a new field is dropped on the canvas and its chart arrives already filtered.",
     },
     hunch: {
         url: "https://x.com/Scobleizer/status/1784743064541757913",
