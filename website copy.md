@@ -32,9 +32,9 @@ Each of these links shows a preview picture with a short caption and a badge on 
 | project | Talk (video) | LinkedIn Rewind. Idea to production in four days. |
 | Hex | Website (button: "Visit Hex website") | none (the picture carries Hex's headline, "The Analytics platform for humans and agents", and nine customer logos) |
 | generative data apps | Launch video & post (button: "Watch the launch video") | My first product launch at Hex (a looping silent clip from the launch video: David talking, with Olivia beside him on the sofa, then a bar chart building, a revenue figure counting up, Olivia talking, a heatmap filling in) |
-| precise control | Blog post (button: "Read Olivia's post") | Agent-built apps, with (customizable!) point-and-click controls; the hover card drops "with" to fit (a looping silent demo clip from the post plays) |
+| precise control | Blog post (button: "Read our post") | Agent-built apps, with (customizable!) point-and-click controls; the hover card drops "with" to fit (a looping silent demo clip from the post plays) |
 | the details | Blog post | Used 1,800 evals to cut wrong AI edits from 21% to 3% (a looping silent clip cut from the post plays: a line chart, "make the Enterprise line green" typed under it, and the line turning green) |
 | Takeoff | Play | 5–10 minutes, with sound on! (a looping silent trailer plays) |
 | how I made it | Blog post | Six evenings, my piano, and lots of fun (the picture drifts across the autopilot's contact sheet) |
-| one frame a minute | Code (button: "See the code") | Reliving Dune, very slowly (a looping silent clip pushes slowly in on the screen) |
+| one frame a minute | Code, with GitHub's mark (button: "See the code") | Reliving Dune, very slowly (a looping silent clip pushes slowly in on the screen) |
 | wife and two kids (no underline) | none (picture only, not a link) | Trick or treat 🃏 |

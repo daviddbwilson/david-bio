@@ -10,7 +10,7 @@
  *            is what works when JavaScript is off.
  *   badge    One or two words for what the link is: "Demo", "Talk",
  *            "Testimonial", "Blog post", "Case study".
- *   icon     "video", "post", "play", "game" or "site": the icon shown beside
+ *   icon     "video", "post", "play", "game", "github" or "site": the icon shown beside
  *            the badge.
  *   caption  A few words, shown on the image. Keep it to one short line.
  *            Leave it out to show the image on its own. It can also be a
@@ -198,12 +198,12 @@ window.DB_CARDS = {
         tone: "#1b1819",
         alt: "David and Olivia on a sofa in the Hex launch video, David mid-sentence. The clip cuts between the two of them and charts building themselves: a bar chart, a revenue figure counting up, a heatmap filling in.",
     },
-    // A colleague's post about work of mine, so the button says whose it is.
+    // Olivia wrote the post about work we did together, hence "our".
     controls: {
         url: "https://hex.tech/blog/generative-chart-controls/",
         badge: "Blog post",
         icon: "post",
-        action: "Read Olivia's post",
+        action: "Read our post",
         // The hover card is a few letters too narrow for the full line, so
         // it shows the second version, which only drops "with".
         caption: [
@@ -285,7 +285,7 @@ window.DB_CARDS = {
     vsmp: {
         url: "https://github.com/daviddbwilson/vsmp",
         badge: "Code",
-        icon: "site",
+        icon: "github",
         action: "See the code",
         caption: "Reliving Dune, very slowly",
         image: "assets/cards/16-vsmp-desk.webp",
