@@ -175,9 +175,8 @@
     });
     document.body.appendChild(descriptions);
 
-    /* ---- Images: nothing is fetched until someone shows interest ----- */
+    /* ---- Images and clips: fetched once the page has loaded ---------- */
 
-    var warmed = false;
     var warmVideos = [];
 
     // Take the looping video or the panning sheet, if there is one, out of
@@ -193,11 +192,23 @@
         video.remove();
     }
 
-    // After the first hover or tap, fetch the other images in the background
-    // so later previews appear without a wait.
-    function warmImages() {
-        if (warmed) return;
-        warmed = true;
+    // Fetch the previews ahead of the first hover or tap, so that even the
+    // first one appears at once. Nothing is fetched until the page itself has
+    // loaded and the browser is idle, so this never competes with the page.
+    //
+    // The stills are small and everyone gets them then. The clips come to a
+    // few MB together, so they are fetched ahead only where there is a mouse
+    // (hovering costs nothing, and people sweep across several links) and the
+    // visitor hasn't asked their browser to save data. On a phone they wait
+    // for the first tap, which is at least a sign of interest.
+    var warmedImages = false;
+    var warmedVideos = false;
+    function warm(withVideos) {
+        var images = !warmedImages;
+        var videos = withVideos && !warmedVideos && !reduceMotion.matches;
+        if (!images && !videos) return;
+        warmedImages = true;
+        if (videos) warmedVideos = true;
         var idle =
             window.requestIdleCallback ||
             function (fn) {
@@ -205,11 +216,13 @@
             };
         idle(function () {
             Object.keys(cards).forEach(function (key) {
-                if (cards[key].image) new Image().src = cards[key].image;
-                if (cards[key].pan && !reduceMotion.matches) {
-                    new Image().src = cards[key].pan.image;
+                if (images) {
+                    if (cards[key].image) new Image().src = cards[key].image;
+                    if (cards[key].pan && !reduceMotion.matches) {
+                        new Image().src = cards[key].pan.image;
+                    }
                 }
-                if (cards[key].video && !reduceMotion.matches) {
+                if (videos && cards[key].video) {
                     // Fetched here so the browser has it cached when asked.
                     var v = document.createElement("video");
                     v.muted = true;
@@ -220,6 +233,17 @@
             });
         });
     }
+    // After the first hover or tap: everything that is still missing.
+    function warmImages() {
+        warm(true);
+    }
+    function warmAhead() {
+        var net = navigator.connection;
+        var sparing = net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ""));
+        warm(canHover.matches && !sparing);
+    }
+    if (document.readyState === "complete") warmAhead();
+    else window.addEventListener("load", warmAhead, { once: true });
 
     // The picture itself: image, with the badge and caption laid over it.
     function figureMarkup() {
