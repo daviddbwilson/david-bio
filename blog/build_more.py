@@ -71,7 +71,7 @@ TILES = {t["id"]: t for t in [
          img=CARDS + "12-takeoff-trailer.webp", video=CARDS + "12-takeoff-trailer.mp4", ar=.75, tone="#f6f6f6", light=True,
          cls="tall paper fitw", fy="0%", inline_kind=True,
          alt="Takeoff's title card: 'a short story about takeoff' handwritten above a pencil sketch of a small round probe."),
-    dict(id="gda", url="https://hex.tech/blog/introducing-generative-data-apps/", kind="Blog post", icon="post",
+    dict(id="gda", url="https://hex.tech/blog/introducing-generative-data-apps/", kind="Launch video & post", icon="video",
          title="My first product launch at Hex", sub="Generative data apps: prototype to launch in two months.",
          img=CARDS + "07-hex-gda-title-card.webp", clip=MORE + "gda-moments.mp4", ar=1.918, tone="#1b1819", cls="fitw words",
          alt="Title card from the Hex launch video: Introducing Generative Data Apps."),
