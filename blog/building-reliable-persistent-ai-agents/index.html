@@ -5,28 +5,28 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)" />
-        <title>Lessons from Building Reliable Background Agents – David Wilson</title>
+        <title>Lessons from Building Reliable Persistent Agents – David Wilson</title>
         <meta
             name="description"
-            content="Background agents need to be extremely reliable. Here's what we learned building agents that automate recurring work for dozens of organizations."
+            content="Persistent agents need to be extremely reliable. Here's what we learned building agents that automate recurring work for dozens of organizations."
         />
-        <meta property="og:title" content="Lessons from Building Reliable Background Agents" />
+        <meta property="og:title" content="Lessons from Building Reliable Persistent Agents" />
         <meta
             property="og:description"
-            content="Background agents need to be extremely reliable. Here's what we learned building agents that automate recurring work for dozens of organizations."
+            content="Persistent agents need to be extremely reliable. Here's what we learned building agents that automate recurring work for dozens of organizations."
         />
-        <meta property="og:image" content="https://david.bio/assets/blog-background-agents-og-image.png" />
+        <meta property="og:image" content="https://david.bio/assets/blog-persistent-agents-og-image.jpg" />
         <link rel="canonical" href="https://david.bio/blog/building-reliable-persistent-ai-agents/" />
         <meta property="og:url" content="https://david.bio/blog/building-reliable-persistent-ai-agents/" />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="David Wilson" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Lessons from Building Reliable Background Agents" />
+        <meta name="twitter:title" content="Lessons from Building Reliable Persistent Agents" />
         <meta
             name="twitter:description"
-            content="Background agents need to be extremely reliable. Here's what we learned building agents that automate recurring work for dozens of organizations."
+            content="Persistent agents need to be extremely reliable. Here's what we learned building agents that automate recurring work for dozens of organizations."
         />
-        <meta name="twitter:image" content="https://david.bio/assets/blog-background-agents-og-image.png" />
+        <meta name="twitter:image" content="https://david.bio/assets/blog-persistent-agents-og-image.jpg" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,19 +68,19 @@
             <header class="article-header">
                 <a href="/" class="back-link">← David Wilson</a>
                 <p class="dated-note">
-                    Based on building Overclock's background agents in late 2025,
+                    Based on building Overclock's persistent agents in late 2025,
                     for models like Claude Sonnet&nbsp;4. Models have improved a lot
                     since, and I'd do some of this differently today. Read it as a
                     snapshot of what worked&nbsp;then.
                 </p>
-                <h1>Lessons from Building Reliable Background&nbsp;Agents</h1>
+                <h1>Lessons from Building Reliable Persistent&nbsp;Agents</h1>
                 <p class="reading-time">15 min read</p>
             </header>
 
             <div class="article-body">
-                <p class="lede">When a background agent starts hallucinating at 3am, there's nobody around to fix&nbsp;it.</p>
+                <p class="lede">When a persistent agent starts hallucinating at 3am, there's nobody around to fix&nbsp;it.</p>
 
-                <p>Most agents need to be smarter and faster. But <strong>background agents need to be&nbsp;reliable</strong>.</p>
+                <p>Most agents need to be smarter and faster. But <strong>persistent agents need to be&nbsp;reliable</strong>.</p>
 
                 <p>How do you make agents reliable?</p>
                 <ul>
@@ -89,7 +89,7 @@
                     <li>Supervision by other LLMs (Opus watching Opus) can create infinite review loops, and ballooning context gets expensive and&nbsp;unreliable</li>
                 </ul>
 
-                <p>We learned a lot by building background agents that automate recurring work for dozens of organizations. One media org ran their entire content operation on our system: monitoring primary sources, selecting stories, doing additional research, writing in their house style, finding or creating images, and publishing daily. They paid thousands a month for work that would have cost many times more with&nbsp;staff.</p>
+                <p>We learned a lot by building persistent agents that automate recurring work for dozens of organizations. One media org ran their entire content operation on our system: monitoring primary sources, selecting stories, doing additional research, writing in their house style, finding or creating images, and publishing daily. They paid thousands a month for work that would have cost many times more with&nbsp;staff.</p>
 
                 <p>Here's how we made our agents reliable:</p>
 
@@ -125,13 +125,13 @@
 
                 <p>We kept playbooks extremely light, focused on <em>why</em> and <em>what</em> the agent needed to deliver with very little information on <em>how</em>&nbsp;– preferring to give ever-smarter AI models more room to make their own decisions… but also more room to go off track. This felt exciting and like the right trade-off: let agents learn from experience and stay out of their way if you&nbsp;can.</p>
 
-                <p>We created a second agent to chat with users and create background agents for them&nbsp;– in other words, to write and test playbooks. The chat agent shares 90% of the background agent's DNA (prompts and tools), but we optimized it for low latency instead of high reliability and didn't give it many of the capabilities/limitations described&nbsp;below.</p>
+                <p>We created a second agent to chat with users and create persistent agents for them&nbsp;– in other words, to write and test playbooks. The chat agent shares 90% of the persistent agent's DNA (prompts and tools), but we optimized it for low latency instead of high reliability and didn't give it many of the capabilities/limitations described&nbsp;below.</p>
 
                 <hr />
 
                 <h2>2. Make Everything a Tool Call</h2>
 
-                <p>When a background agent stops at 3am, you need to know: Is it done? Is it waiting for something? Is it&nbsp;stuck?</p>
+                <p>When a persistent agent stops at 3am, you need to know: Is it done? Is it waiting for something? Is it&nbsp;stuck?</p>
 
                 <p>We solve this by making the agent a state machine where every state is preceded by a tool&nbsp;call.</p>
 
@@ -180,7 +180,7 @@
 
                 <p>Second, production evals. These were mostly lightweight automated quality checks that ran on every set of agent logs. We ran more in-depth evaluations (more expensive models!) on the first few runs of new playbooks too, just to make sure the agent was adapting well to new use&nbsp;cases.</p>
 
-                <p>Our UI let us define test cases for the background agent (playbook or initial user request + context info + expected behavior), assign which checks should run, and batch-run everything when we changed prompts. We made it super easy to add new evals for both the background agent and chat&nbsp;agent.</p>
+                <p>Our UI let us define test cases for the persistent agent (playbook or initial user request + context info + expected behavior), assign which checks should run, and batch-run everything when we changed prompts. We made it super easy to add new evals for both the persistent agent and chat&nbsp;agent.</p>
 
                 <p>Something we'd have added given more time: automated user context in tests. Behavior differs for new users vs. users with history, because that history/memory is present in the agent's context. We had to add fixtures to test different user&nbsp;states.</p>
 
@@ -188,7 +188,7 @@
 
                 <h2>5. The Cardinal Sins</h2>
 
-                <p>Our work with early customers showed us how easily background agents slip into two unforgivable failure&nbsp;modes:</p>
+                <p>Our work with early customers showed us how easily persistent agents slip into two unforgivable failure&nbsp;modes:</p>
                 <ul>
                     <li><strong>repetition</strong>&nbsp;– sending the same news digest two days in a&nbsp;row</li>
                     <li><strong>omission</strong>&nbsp;– forgetting to include a critical source or step of&nbsp;work</li>
@@ -320,7 +320,7 @@
 
                 <p><strong>Time to first value was too long.</strong></p>
 
-                <p>Setting up useful background agents takes work: permissions, integrations, configuration. It's pretty high&nbsp;friction.</p>
+                <p>Setting up useful persistent agents takes work: permissions, integrations, configuration. It's pretty high&nbsp;friction.</p>
 
                 <p>Even worse, many useful agents are monitors&nbsp;– they watch for changes. First run just establishes a baseline. So users would start setup, wait through a boring first run, then see nothing useful. Or they'd tab away during setup and forget to come&nbsp;back.</p>
 
@@ -336,9 +336,9 @@
 
                 <h2>The Core Lesson</h2>
 
-                <p>You can't prompt your way to reliable background agents. You need the right architecture around the&nbsp;LLM.</p>
+                <p>You can't prompt your way to reliable persistent agents. You need the right architecture around the&nbsp;LLM.</p>
 
-                <p>In our experience, background agents need:</p>
+                <p>In our experience, persistent agents need:</p>
                 <ul class="summary">
                     <li><strong>Observable state</strong>&nbsp;– You need to know what happened at&nbsp;3am.</li>
                     <li><strong>Graceful failure paths</strong>&nbsp;– Without explicit abort or escalation options, agents hallucinate solutions to impossible&nbsp;problems.</li>
@@ -350,12 +350,12 @@
 
                 <p>The underlying AI models will keep improving. Some of this architecture will become less necessary, or better approaches will&nbsp;emerge.</p>
 
-                <p>But right now, if you're building background agents, these patterns will help make them&nbsp;reliable.</p>
+                <p>But right now, if you're building persistent agents, these patterns will help make them&nbsp;reliable.</p>
 
                 <hr />
 
                 <footer class="article-footer">
-                    <p>This is based on work building Overclock's background agents in late 2025. The team included <a href="https://www.linkedin.com/in/rsdouglas">Ross Douglas</a> and <a href="https://www.linkedin.com/in/alexleibhammer/">Alex&nbsp;Leibhammer</a>.</p>
+                    <p>This is based on work building Overclock's persistent agents in late 2025. The team included <a href="https://www.linkedin.com/in/rsdouglas">Ross Douglas</a> and <a href="https://www.linkedin.com/in/alexleibhammer/">Alex&nbsp;Leibhammer</a>.</p>
                 </footer>
             </div>
         </article>

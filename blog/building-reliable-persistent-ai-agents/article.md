@@ -1,12 +1,12 @@
-> Based on building Overclock's background agents in late 2025, for models like Claude Sonnet 4. Models have improved a lot since, and I'd do some of this differently today. Read it as a snapshot of what worked then.
+> Based on building Overclock's persistent agents in late 2025, for models like Claude Sonnet 4. Models have improved a lot since, and I'd do some of this differently today. Read it as a snapshot of what worked then.
 
-# Lessons from Building Reliable Background Agents
+# Lessons from Building Reliable Persistent Agents
 
 *15 min read*
 
-When a background agent starts hallucinating at 3am, there's nobody around to fix it.
+When a persistent agent starts hallucinating at 3am, there's nobody around to fix it.
 
-Most agents need to be smarter and faster. But **background agents need to be reliable**.
+Most agents need to be smarter and faster. But **persistent agents need to be reliable**.
 
 How do you make agents reliable?
 
@@ -14,7 +14,7 @@ How do you make agents reliable?
 - Deterministic workflows are too inflexible for many real-world tasks (hello, my brittle little n8n flow)
 - Supervision by other LLMs (Opus watching Opus) can create infinite review loops, and ballooning context gets expensive and unreliable
 
-We learned a lot by building background agents that automate recurring work for dozens of organizations. One media org ran their entire content operation on our system: monitoring primary sources, selecting stories, doing additional research, writing in their house style, finding or creating images, and publishing daily. They paid thousands a month for work that would have cost many times more with staff.
+We learned a lot by building persistent agents that automate recurring work for dozens of organizations. One media org ran their entire content operation on our system: monitoring primary sources, selecting stories, doing additional research, writing in their house style, finding or creating images, and publishing daily. They paid thousands a month for work that would have cost many times more with staff.
 
 Here's how we made our agents reliable:
 
@@ -50,13 +50,13 @@ The agent's task definition is a "playbook" – basically identical to a Claude 
 
 We kept playbooks extremely light, focused on *why* and *what* the agent needed to deliver with very little information on *how* – preferring to give ever-smarter AI models more room to make their own decisions… but also more room to go off track. This felt exciting and like the right trade-off: let agents learn from experience and stay out of their way if you can.
 
-We created a second agent to chat with users and create background agents for them – in other words, to write and test playbooks. The chat agent shares 90% of the background agent's DNA (prompts and tools), but we optimized it for low latency instead of high reliability and didn't give it many of the capabilities/limitations described below.
+We created a second agent to chat with users and create persistent agents for them – in other words, to write and test playbooks. The chat agent shares 90% of the persistent agent's DNA (prompts and tools), but we optimized it for low latency instead of high reliability and didn't give it many of the capabilities/limitations described below.
 
 ---
 
 ## 2. Make Everything a Tool Call
 
-When a background agent stops at 3am, you need to know: Is it done? Is it waiting for something? Is it stuck?
+When a persistent agent stops at 3am, you need to know: Is it done? Is it waiting for something? Is it stuck?
 
 We solve this by making the agent a state machine where every state is preceded by a tool call.
 
@@ -104,7 +104,7 @@ First, and most indispensable, pre-deployment evals. We were iterating on the ag
 
 Second, production evals. These were mostly lightweight automated quality checks that ran on every set of agent logs. We ran more in-depth evaluations (more expensive models!) on the first few runs of new playbooks too, just to make sure the agent was adapting well to new use cases.
 
-Our UI let us define test cases for the background agent (playbook or initial user request + context info + expected behavior), assign which checks should run, and batch-run everything when we changed prompts. We made it super easy to add new evals for both the background agent and chat agent.
+Our UI let us define test cases for the persistent agent (playbook or initial user request + context info + expected behavior), assign which checks should run, and batch-run everything when we changed prompts. We made it super easy to add new evals for both the persistent agent and chat agent.
 
 Something we'd have added given more time: automated user context in tests. Behavior differs for new users vs. users with history, because that history/memory is present in the agent's context. We had to add fixtures to test different user states.
 
@@ -112,7 +112,7 @@ Something we'd have added given more time: automated user context in tests. Beha
 
 ## 5. The Cardinal Sins
 
-Our work with early customers showed us how easily background agents slip into two unforgivable failure modes:
+Our work with early customers showed us how easily persistent agents slip into two unforgivable failure modes:
 
 - **repetition** – sending the same news digest two days in a row
 - **omission** – forgetting to include a critical source or step of work
@@ -240,7 +240,7 @@ We built this in a three-month sprint at the end of our runway. The patterns wor
 
 **Time to first value was too long.**
 
-Setting up useful background agents takes work: permissions, integrations, configuration. It's pretty high friction.
+Setting up useful persistent agents takes work: permissions, integrations, configuration. It's pretty high friction.
 
 Even worse, many useful agents are monitors – they watch for changes. First run just establishes a baseline. So users would start setup, wait through a boring first run, then see nothing useful. Or they'd tab away during setup and forget to come back.
 
@@ -256,9 +256,9 @@ We built onboarding that looked at their LinkedIn profile, inferred their role, 
 
 ## The Core Lesson
 
-You can't prompt your way to reliable background agents. You need the right architecture around the LLM.
+You can't prompt your way to reliable persistent agents. You need the right architecture around the LLM.
 
-In our experience, background agents need:
+In our experience, persistent agents need:
 
 - **Observable state** – You need to know what happened at 3am.
 - **Graceful failure paths** – Without explicit abort or escalation options, agents hallucinate solutions to impossible problems.
@@ -269,8 +269,8 @@ In our experience, background agents need:
 
 The underlying AI models will keep improving. Some of this architecture will become less necessary, or better approaches will emerge.
 
-But right now, if you're building background agents, these patterns will help make them reliable.
+But right now, if you're building persistent agents, these patterns will help make them reliable.
 
 ---
 
-*This is based on work building Overclock's background agents in late 2025. The team included [Ross Douglas](https://www.linkedin.com/in/rsdouglas) and [Alex Leibhammer](https://www.linkedin.com/in/alexleibhammer/).*
+*This is based on work building Overclock's persistent agents in late 2025. The team included [Ross Douglas](https://www.linkedin.com/in/rsdouglas) and [Alex Leibhammer](https://www.linkedin.com/in/alexleibhammer/).*

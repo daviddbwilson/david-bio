@@ -21,7 +21,7 @@ I'm from Cape Town and have lived on four continents. I now live in San Francisc
 - Disney's testimonial for Cape Networks (video): https://vimeo.com/738368274
 - Neon, the data tool Hunch started as (video): https://neon.ac/preview
 - Hunch, the AI workflow builder (video): https://x.com/Scobleizer/status/1784743064541757913
-- Lessons from Building Reliable Background Agents (blog post): https://david.bio/blog/building-reliable-persistent-ai-agents/
+- Lessons from Building Reliable Persistent Agents (blog post): https://david.bio/blog/building-reliable-persistent-ai-agents/
 - LinkedIn Rewind, the project that reached 330K users (video): https://www.youtube.com/watch?v=gTQG0SfJb9Y
 - Hex: https://hex.tech
 - Introducing generative data apps (blog post): https://hex.tech/blog/introducing-generative-data-apps/
