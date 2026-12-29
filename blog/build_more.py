@@ -19,7 +19,7 @@ returning visitors keep the copy their browser cached.
 import html, pathlib, re, subprocess, sys
 
 here = pathlib.Path(__file__).parent
-V = "20261229"                      # cache version for more.css, more.js and the font file
+V = "20261229b"                      # cache version for more.css, more.js and the font file
 CARDS = "../../assets/cards/"       # the home page's card pictures, reused
 MORE = "../../assets/more/"         # pictures made for the billboards
 
@@ -62,29 +62,30 @@ POSTS = {p["id"]: p for p in [
 ]}
 
 # The smaller tiles: work linked from the home page.
-#   where, title       the quiet line and the one fact. Keep title under about 55 characters: it gets two lines on a phone.
-#   kind, icon         what the link opens, shown only as the corner icon (and read out by screen readers)
+#   title              the one fact. Keep title under about 55 characters: it gets two lines on a phone.
+#   where, rel         as for the posts; rel only where the fact alone would not say what the thing is (dropped on a phone)
+#   icon, cta          the corner icon says what the link opens; pointed at, it opens out into cta, the next step in words
 #   cls                frame: the picture hangs whole from the top of the tile, as the clip does, so the clip can start on it.
 #   num                no picture: the tile's art is this before-and-after pair, set large. The second number counts down when pointed at.
 #   on_light           the picture is pale behind the icon, so the icon's disc is darker
 TILES = {t["id"]: t for t in [
-    dict(id="gda", url="https://hex.tech/blog/introducing-generative-data-apps/", kind="Launch video and post", icon="video",
+    dict(id="gda", url="https://hex.tech/blog/introducing-generative-data-apps/", cta="Watch the launch video", icon="video",
          where="Hex", title="Generative data apps: prototype to launch in two months",
          img=MORE + "gda-sofa.webp", clip=MORE + "gda-moments.mp4", ar=2, tone="#1b1819", cls="frame",
          alt="Olivia and David on a sofa in the Hex launch video, Olivia mid-sentence."),
-    dict(id="evals", url="https://hex.tech/blog/we-used-evals-to-improve-ai-feature/", kind="Blog post", icon="post",
+    dict(id="evals", url="https://hex.tech/blog/we-used-evals-to-improve-ai-feature/", cta="Read the post", icon="post",
          where="Hex", title="1,800 evals to cut wrong AI edits", num=(21, 3), tone="#1d1320",
          label="Hex: 1,800 evals cut wrong AI edits from 21% to 3%"),
-    dict(id="hunch", url="https://x.com/Scobleizer/status/1784743064541757913", kind="Demo video", icon="video",
-         where="Hunch", title="Winner of Latent Space’s AI UX award",
+    dict(id="hunch", url="https://x.com/Scobleizer/status/1784743064541757913", cta="Watch the demo", icon="video",
+         where="Hunch", rel="our AI canvas", title="Winner of Latent Space’s AI UX award",
          img=CARDS + "03-hunch-canvas.webp", ar=1.4625, tone="#1a1a1a", fx="78%", fy="18%", ox="80%", oy="30%", on_light=True,
          alt="The Hunch canvas: a meeting video flows through transcription and summary blocks into a product brief."),
-    dict(id="rewind", url="https://www.youtube.com/watch?v=gTQG0SfJb9Y", kind="Talk", icon="video",
+    dict(id="rewind", url="https://www.youtube.com/watch?v=gTQG0SfJb9Y", cta="Watch the talk", icon="video",
          where="Hunch", title="LinkedIn Rewind: 330K users in two weeks",
          img=CARDS + "05-rewind-cards.webp", ar=1.4652, tone="#1b1918", fx="30%", fy="12%",
          alt="Three overlapping LinkedIn Rewind cards, each summing up a person's year."),
-    dict(id="neon", url="https://neon.ac/preview", kind="Demo video", icon="video",
-         where="Hunch", title="Neon, the instant data tool it began as",
+    dict(id="neon", url="https://neon.ac/preview", cta="Watch the demo", icon="video",
+         where="Hunch", rel="where we started", title="Neon: instant data exploration",
          img=CARDS + "02-neon-canvas.webp", ar=1.4625, tone="#1f1c14", fx="8%", fy="46%", on_light=True,
          alt="Neon: a bar chart of sales by state, with one filter highlighted in pink across every other chart."),
 ]}
@@ -134,7 +135,9 @@ def eyebrow(p):
 
 def billboard(p):
     cls = "plate bb" + (" light" if p.get("light") else "")
-    go = f'<span class="go" aria-hidden="true">{ICONS["out" if p.get("play") else "next"]}</span>'
+    # The arrow that arrives when a billboard is pointed at. A post's says what to do; Takeoff's own buttons already do.
+    go = (f'<span class="go" aria-hidden="true">{ICONS["out"]}</span>' if p.get("play") else
+          f'<span class="go lab" aria-hidden="true">Read the post{ICONS["next"]}</span>')
     if p.get("play"):
         # Two links on one tile: the whole face opens the game, and a text link beside the button opens the post about it.
         return (f'<div class="{cls} two" style="{style(p)}">{picture(p, p["event"])}'
@@ -148,11 +151,10 @@ def billboard(p):
 
 def tile(t, extra=""):
     cls = " ".join(filter(None, ["plate sm", "on-light" if t.get("on_light") else "", t.get("cls", ""), extra]))
-    kind = f'<span class="kind"><span class="sr">{esc(t["kind"])}: </span>{ICONS[t["icon"]]}</span>'
+    kind = f'<span class="kind">{ICONS[t["icon"]]}<span class="lab">{esc(t["cta"])}{ICONS["out"]}</span></span>'
     label = f' aria-label="{esc(t["label"])}"' if t.get("label") else ""
     return (f'<a class="{cls}" href="{t["url"]}" target="_blank" rel="noopener"{label} style="{style(t)}">{picture(t)}{kind}'
-            f'<div class="copy">{eyebrow(t)}<h3 class="t">{esc(t["title"])}</h3></div>'
-            f'<span class="go" aria-hidden="true">{ICONS["out"]}</span></a>')
+            f'<div class="copy">{eyebrow(t)}<h3 class="t">{esc(t["title"])}</h3></div></a>')
 
 
 def grid(current):
