@@ -13,12 +13,14 @@ This ensures the markdown file can be used as a reference for AI tools, content 
 
 ## The grid at the foot of blog posts
 
-Every post ends with the same "More to read, watch and play" grid: the other posts as wide billboards, then smaller tiles for work linked from the home page.
+Every post ends with the same "More of my work" grid: the other posts as wide billboards, then smaller tiles for work linked from the home page. Each tile says two things and no more: where the work was done (a quiet line) and one fact about it. One project gets one tile, so Takeoff's billboard opens the game and carries a second link to its post.
 
 - The words, pictures and order live in `blog/build_more.py`. Run `python3 blog/build_more.py` after editing it; it rewrites the block between the `<!-- more:start -->` and `<!-- more:end -->` markers in each post (and rebuilds the sensors post, whose page is generated). Never edit that block by hand.
 - Styles are in `blog/more.css`, hover and scroll-in in `blog/more.js`. After changing either, bump `V` in `build_more.py` and re-run it, or returning visitors keep their cached copy.
 - A tile can play a clip over its whole face while pointed at (or centred, on a phone): give it `clip=` in `TILES`. The Generative Data Apps tile's clip is cut from Hex's launch video by `blog/cut_gda_clip.py`; the moments and crops are listed at the top of that file.
-- A new post needs the two markers, an entry in `POSTS` and an entry in `PAGES`. If a post's title or reading time changes, update its entry in `POSTS` too.
+- The evals tile has no picture: its art is the before-and-after numbers (`num=` in `TILES`), and the second number counts down when the tile is pointed at.
+- `ORDER` sets what each post offers and in what order, nearest in kind to that post first.
+- A new post needs the two markers, an entry in `POSTS`, an entry in `PAGES` and a row in `ORDER`. If a post's title or reading time changes, update its entry in `POSTS` too.
 
 ## Post addresses
 

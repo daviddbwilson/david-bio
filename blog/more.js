@@ -40,9 +40,13 @@
     } else {
         plates.forEach(function (a) {
             a.addEventListener("pointerenter", function () { setLive(a, true); });
-            a.addEventListener("pointerleave", function () { if (document.activeElement !== a) setLive(a, false); });
-            a.addEventListener("focus", function () { if (a.matches(":focus-visible")) setLive(a, true); });
-            a.addEventListener("blur", function () { setLive(a, false); });
+            /* A tile is the link itself, or (Takeoff) a box holding two links, so focus is watched as it bubbles. */
+            a.addEventListener("pointerleave", function () {
+                var f = document.activeElement;
+                if (!(a.contains(f) && f.matches(":focus-visible"))) setLive(a, false);
+            });
+            a.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) setLive(a, true); });
+            a.addEventListener("focusout", function (e) { if (!a.contains(e.relatedTarget) && !a.matches(":hover")) setLive(a, false); });
         });
     }
 

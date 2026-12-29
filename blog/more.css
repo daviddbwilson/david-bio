@@ -1,9 +1,11 @@
 /*
- * "More to read, watch and play": the grid of links at the foot of every blog post.
+ * "More of my work": the grid of links at the foot of every blog post.
  *
  * The other posts are the wide billboards; the smaller tiles are work linked from
- * the home page. The markup is written into each post by build_more.py (edit the
- * words, pictures and order there), and more.js adds the hover and scroll-in.
+ * the home page. Every tile says two things: where the work was done (.eb, a quiet
+ * line) and one fact about it (.t). The markup is written into each post by
+ * build_more.py (edit the words, pictures and order there), and more.js adds the
+ * hover and scroll-in.
  *
  * The three posts are styled differently, so this file leans on none of them:
  * it has its own colours and font stack, and every rule sits inside .more.
@@ -41,7 +43,8 @@ footer.col ~ .more{margin-top:88px}                                  /* Takeoff:
 .more .plate:focus-visible{outline:2px solid var(--more-accent);outline-offset:4px;border-radius:16px}
 .more .plate:active{transform:scale(.985);transition-duration:.12s}
 .more .t{font:600 22px/1.25 var(--more-sans);letter-spacing:-.015em;margin:0;color:inherit;text-transform:none;text-wrap:balance}
-.more .d{font:400 14px/1.55 var(--more-sans);margin:0;color:var(--dim);text-wrap:pretty}
+.more .eb{font:500 12px/1.4 var(--more-sans);letter-spacing:.01em;margin:0;color:var(--dim)}
+.more .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .more .m{font:400 14px/1.4 var(--more-sans);margin:0;color:var(--dim)}
 
 /*
@@ -56,31 +59,18 @@ footer.col ~ .more{margin-top:88px}                                  /* Takeoff:
   width:max(100cqw,calc(100cqh*var(--ar)));aspect-ratio:var(--ar);
   transform:translate(calc(-1*var(--fx,50%)),calc(-1*var(--fy,50%)));
 }
-/* For a picture that must never lose its sides (words in it): as wide as the window, whatever the height. */
-.more .plate.fitw .pic{width:100cqw}
 .more .zoom{position:absolute;inset:0;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform 1.1s var(--more-out)}
-.more .zoom img,.more .zoom video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.more .zoom video{opacity:0;transition:opacity .35s ease}
-.more .plate.playing .zoom video{opacity:1}
-/* The trailer is on cream paper and the tile is white: its bottom edge melts away. */
-.more .sm.paper .zoom video{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.more .zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* What a link is: the same glass pill as the home page's cards. */
+/* What a link opens: a small glass disc with an icon, in the corner. The words for it are read out, not shown. */
 .more .kind{
-  position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;
-  padding:4px 8px 4px 10px;border:1px solid rgba(255,255,255,.24);border-radius:999px;
+  position:absolute;top:10px;left:10px;z-index:2;width:26px;height:26px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.24);border-radius:50%;
   background:rgba(22,22,22,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
-  font:500 12px/1.35 var(--more-sans);letter-spacing:.005em;color:#fff;
+  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);color:#fff;
 }
-.more .kind svg{flex:none;opacity:.9}
+.more .kind svg{opacity:.92}
 .more .plate.on-light .kind{border-color:rgba(255,255,255,.3);background:rgba(22,22,22,.62)}
-.more .kind.inline{position:static;align-self:flex-start;margin-bottom:4px;background:rgba(33,32,28,.82);border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-
-.more .plate:not(.light) .kind.inline{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
-/* A billboard's first line: what it is, and how long it takes. */
-.more .kick{display:flex;align-items:center;gap:10px;margin:0 0 4px}
-.more .kick .kind.inline{margin:0}
 
 /* The arrow that arrives when a tile is pointed at. */
 .more .go{
@@ -94,47 +84,65 @@ footer.col ~ .more{margin-top:88px}                                  /* Takeoff:
 /* ---------- Billboards: the two other posts ---------- */
 .more .bb .art{inset:0 0 0 44%}
 .more .bb .art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--tone) 0,color-mix(in srgb,var(--tone) 55%,transparent) 22%,transparent 52%)}
-.more .bb .copy{position:absolute;left:32px;top:0;bottom:0;width:min(400px,46%);display:flex;flex-direction:column;justify-content:center;gap:8px}
-.more .bb .copy>.m{margin-top:8px}
+.more .bb .copy{position:absolute;left:28px;top:0;bottom:0;width:min(320px,50%);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.more .bb .t{font-size:20px}
+
+/* Takeoff's billboard carries two links. .cover is the whole face (the game); the text link beside the button
+   (the post about it) sits above the cover. The words let clicks fall through to the cover. */
+.more .two .cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.more .two .cover:focus-visible{outline:none}
+.more .plate:has(.cover:focus-visible){outline:2px solid var(--more-accent);outline-offset:4px}
+.more .two .copy{pointer-events:none}
+.more .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 0}
+.more .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 10px;border-radius:999px;background:#21201c;color:#fff;font:500 13px/1.4 var(--more-sans)}
+.more .btn .m{font-size:13px;color:rgba(255,255,255,.66)}
+.more .two .alt{
+  position:relative;z-index:2;pointer-events:auto;display:inline-flex;align-items:center;gap:5px;
+  font:500 13px/1.4 var(--more-sans);color:var(--ink);
+  text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 32%,transparent);text-underline-offset:3px;
+  transition:text-decoration-color .2s ease;
+}
+.more .two .alt svg{flex:none;transition:transform .28s var(--more-out)}
+.more .two .alt:hover{text-decoration-color:currentColor}
+.more .two .alt:hover svg{transform:translateX(2px)}
+.more .two .alt:focus-visible{outline:2px solid var(--more-accent);outline-offset:3px;border-radius:4px}
 
 /* ---------- Small tiles: the picture fills the tile, the words sit on its fade ---------- */
 .more .sm .art::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;pointer-events:none;background:linear-gradient(0deg,var(--tone) 24%,color-mix(in srgb,var(--tone) 92%,transparent) 48%,color-mix(in srgb,var(--tone) 48%,transparent) 74%,transparent)}
-.more .sm .copy{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:3px}
-.more .sm .t{font-size:14px;line-height:1.35;letter-spacing:-.005em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.more .sm .d{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-/* A picture with words in it (the launch title card): its words are centred in the space above the caption, and the fade is kept short so it doesn't cover them. */
-.more .sm.words .pic{width:86cqw;top:calc((100cqh - 62px)/2);transform:translate(calc(-1*var(--fx,50%)),-50%)}
-.more .sm.words .art::after{height:44%}
-/* It sits a little inside the tile, clear of the badge, and its edges melt into the tile's colour. */
-.more .sm.words .zoom{
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 16%,#000 84%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 16%,#000 84%,transparent);
-  -webkit-mask-composite:source-in;mask-composite:intersect;
-}
-/* A clip that takes over the whole tile while it plays (moments from the launch video). It is as wide as the tile
-   and hangs from the top, so its sides are never cut off; its foot melts into the tile's colour, under the words. */
+.more .sm .copy{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:2px}
+.more .sm .eb{color:rgba(255,255,255,.66)}
+.more .sm .t{font-size:15px;line-height:1.35;letter-spacing:-.008em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+
+/* A frame from a film (the Hex launch): as wide as the tile and hung from the top, so nobody's face is cropped,
+   with its foot melting into the tile's colour under the words. The clip that plays over it is laid out the same
+   way and starts on this frame, so pointing at the tile sets the picture moving. */
+.more .sm.frame .pic{left:0;top:0;width:100cqw;transform:none}
+.more .sm.frame .zoom{-webkit-mask-image:linear-gradient(#000 50%,transparent 72%);mask-image:linear-gradient(#000 50%,transparent 72%)}
+.more .sm.frame.live .zoom{transform:none}
 .more .clip{position:absolute;inset:0;background:var(--tone);opacity:0;transition:opacity .35s ease}
 .more .clip video{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;-webkit-mask-image:linear-gradient(#000 50%,transparent 72%);mask-image:linear-gradient(#000 50%,transparent 72%)}
 .more .clip::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;pointer-events:none;background:linear-gradient(0deg,var(--tone) 32%,color-mix(in srgb,var(--tone) 90%,transparent) 50%,color-mix(in srgb,var(--tone) 50%,transparent) 74%,transparent)}
 .more .plate.playing .clip{opacity:1}
-/* The Play tile's picture is a sheet of white paper: it sits whole at the top, and the words go under it. */
-.more .sm.paper .art::after{display:none}
-.more .sm.paper .copy{bottom:18px}
-.more .sm.paper .t{font-size:18px;letter-spacing:-.015em}
-.more .sm.paper .d{font-size:14px;line-height:1.45}
+
+/* A result as the picture (the evals): the before and after, set large in the space above the words.
+   Pointed at, the second number counts down from the first. */
+@property --n{syntax:"<integer>";initial-value:0;inherits:false}
+.more .art.num{display:grid;place-items:center;padding:0 12px 52px;background:radial-gradient(110% 90% at 78% 0,#4a2a5c 0,transparent 62%),var(--tone)}
+.more .sm .art.num::after{display:none}
+.more .num .n{margin:0;display:flex;align-items:baseline;gap:.26em;font:600 clamp(26px,15cqw,54px)/1 var(--more-sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.more .num .was,.more .num .to{color:rgba(255,255,255,.36)}
+.more .num .to{font-weight:400;letter-spacing:0}
+.more .num .now{counter-reset:n var(--n);color:#f0d6ff}
+.more .num .now i{font-style:normal}
+.more .num .now i::after{content:counter(n)}
+.more .plate.live .num .now{animation:more-count 1.1s cubic-bezier(.3,.6,.2,1) both}
+@keyframes more-count{from{--n:var(--from)}}
 
 /* ---------- The bento ---------- */
-/* Twelve columns: a billboard takes nine and the tile beside it three; below, a row of two halves and a row of three thirds. */
-.more .bento{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:208px;grid-auto-flow:dense}
-.more .bento .bb{grid-column:span 9}
-.more .bento .sm{grid-column:span 3}
-.more .bento .half{grid-column:span 6}
-.more .bento .third{grid-column:span 4}
-.more .bento .tall{grid-row:span 2}
-.more .bento .bb .copy{width:min(340px,48%)}
-/* On the Takeoff post there is no tall tile, so the billboards give a column to the tile beside them. */
-.more .bento.duo .bb{grid-column:span 8}
-
+/* Twelve columns: a billboard takes eight and the tile beside it four; the second row mirrors the first; then a row of three. */
+.more .bento{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:208px}
+.more .bento .bb{grid-column:span 8}
+.more .bento .sm{grid-column:span 4}
 
 @media(max-width:760px){
   .more{margin-top:64px}
@@ -142,29 +150,20 @@ footer.col ~ .more{margin-top:88px}                                  /* Takeoff:
   .more .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
   /* Posts first, at full width: picture on top, words under it. */
   .more .bento .bb{grid-column:span 2;order:-1}
-  /* Small tiles go two to a row; one (.lead) takes the full width so five never leaves an orphan. */
-  .more .bento .sm,.more .bento .half,.more .bento .third{grid-column:span 1}
+  /* Small tiles go two to a row; the first (.lead) takes the full width so five never leaves an orphan. */
+  .more .bento .sm{grid-column:span 1}
   .more .bento .lead{grid-column:span 2}
-  /* The full-width tile is a little taller, so the title card's words clear the badge above and the caption below. */
-  .more .sm.lead{height:204px}
-  .more .sm.lead.words .pic{top:calc((100cqh - 50px)/2)}
-  .more .bento.duo .bb{grid-column:span 2}
-  .more .kick{margin:0 0 2px}
   .more .bb{display:flex;flex-direction:column}
   .more .bb .art{position:relative;inset:auto;aspect-ratio:2/1}
   .more .bb .art::after{background:linear-gradient(0deg,var(--tone) 2%,transparent 46%)}
-  .more .bb .copy,.more .bento .bb .copy{position:static;width:auto;padding:12px 20px 22px;gap:6px}
-  .more .bb .copy>.m{margin-top:6px}
-  .more .sm{height:188px}
-  /* Four lines of words on a narrow tile: the fade climbs higher to hold them. */
-  .more .sm .art::after{height:84%}
-  .more .sm.paper .art::after,.more .sm.lead .art::after{height:auto}
-  .more .sm.lead:not(.words) .art::after{height:62%}
-  .more .sm.words .art::after{height:44%}
-  .more .sm.tall{height:auto}
+  .more .bb .copy{position:static;width:auto;padding:12px 20px 22px;gap:6px}
+  .more .sm{height:172px}
+  .more .sm.lead{height:204px}
+  /* Up to three lines of words on a narrow tile: the fade climbs higher, and is solid behind all of them. */
+  .more .sm:not(.lead) .art::after{height:100%;background:linear-gradient(0deg,var(--tone) 40%,color-mix(in srgb,var(--tone) 90%,transparent) 58%,color-mix(in srgb,var(--tone) 40%,transparent) 76%,transparent 92%)}
   .more .sm .copy{left:12px;right:12px;bottom:12px}
-  .more .sm.paper .copy{bottom:14px}
-  .more .sm.paper .d{font-size:13px}
+  .more .sm .t{font-size:14px}
+  .more .art.num{padding-bottom:64px}
   .more .kind{top:8px;left:8px}
   .more .go{display:none}
 }
@@ -226,6 +225,7 @@ footer.col ~ .more{margin-top:88px}                                  /* Takeoff:
 
 @media(prefers-reduced-motion:reduce){
   .more .plate,.more .zoom,.more .go{transition:none!important}
+  .more .plate.live .num .now{animation:none}
   .more .plate.live{transform:none}
   .more .plate.live .zoom{transform:none}
   .more .fx{display:none}
