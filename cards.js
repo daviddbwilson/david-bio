@@ -89,20 +89,22 @@ window.DB_CARDS = {
     // The 2020 post about designing the sensors, on "hardware and software".
     // The clip is three pictures: the dashboard (drifting from the laptop's
     // smiley faces up to the monitor's charts), the sensor on a wall (moving
-    // slowly in), then its status light changing colour. Under ten seconds,
-    // and the last frame runs into the first.
+    // slowly in), then its status light changing colour. Under ten seconds.
+    // The dashboard drift is split across the loop: its first 40% plays at
+    // the end and runs straight into the rest at the start, so the hardware
+    // appears two seconds in. The still is the clip's first frame.
     sensors: {
         url: "/blog/designing-aruba-uxi-sensors/",
         badge: "Blog post",
         icon: "post",
         caption: "How we made network monitoring feel simple",
         // ?v= because the clip was recut under the same name.
-        image: "assets/cards/17-cape-sensors.webp?v=2",
-        video: "assets/cards/17-cape-sensors.mp4?v=2",
+        image: "assets/cards/17-cape-sensors.webp?v=3",
+        video: "assets/cards/17-cape-sensors.mp4?v=3",
         width: 800,
         height: 450,
         tone: "#161d18",
-        // The smiley faces are in the lower left.
+        // The laptop and its green status icons are in the lower left.
         focus: "35% 60%",
         alt: "The Cape dashboard on a laptop, with a green smiley for each part of the network, in front of a monitor showing detailed WiFi charts. The clip drifts across it, then shows a slim white sensor on an office wall and its status light changing colour.",
     },
