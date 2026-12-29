@@ -1,4 +1,4 @@
-> Based on building Overclock's persistent agents in late 2025, for models like Claude Sonnet 4. Models have improved a lot since, and I'd do some of this differently today. Read it as a snapshot of what worked then.
+> Based on building Overclock's persistent agents in mid-to-late 2025, for models like Claude Sonnet 4. Models have improved a lot since, and I'd do much of this differently today. The bitter lesson rules! Read it as a snapshot of what worked then.
 
 # Lessons from Building Reliable Persistent Agents
 
@@ -273,4 +273,4 @@ But right now, if you're building persistent agents, these patterns will help ma
 
 ---
 
-*This is based on work building Overclock's persistent agents in late 2025. The team included [Ross Douglas](https://www.linkedin.com/in/rsdouglas) and [Alex Leibhammer](https://www.linkedin.com/in/alexleibhammer/).*
+*This is based on work building Overclock's persistent agents in mid-to-late 2025. The team included [Ross Douglas](https://www.linkedin.com/in/rsdouglas) and [Alex Leibhammer](https://www.linkedin.com/in/alexleibhammer/).*
