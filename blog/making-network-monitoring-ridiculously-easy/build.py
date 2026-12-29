@@ -3,7 +3,7 @@
     python3 build.py
 
 article.md is the text of the post and the file to edit; index.html is generated, so do not edit it by hand.
-The page copies the look of ../how-i-made-takeoff/ (same colours, fonts and four text sizes) and has no
+The page copies the look of ../how-i-made-takeoff-interactive-story/ (same colours, fonts and four text sizes) and has no
 dependencies beyond the two web fonts. Needs macOS `sips` to read image sizes.
 
 The markdown it understands is only what the post uses: one "> " note (shown at the foot of the page), #/##/### headings, paragraphs,
@@ -13,7 +13,7 @@ An image whose file ends in .mp4 becomes a silent looping video with img/<name>-
 import html, pathlib, re, subprocess
 
 here = pathlib.Path(__file__).parent
-URL = "https://david.bio/blog/aruba-sensors/"
+URL = "https://david.bio/blog/making-network-monitoring-ridiculously-easy/"
 DESCRIPTION = ("Our customers had just installed a network, and we wanted them to install more equipment to tell them how well "
                "they're doing. It had to be ridiculously easy. How we designed the Aruba sensors, written in 2020.")
 META = "First published on the Aruba blog in 2020 · 17 min read"

@@ -92,7 +92,7 @@ window.DB_CARDS = {
     // slowly in), then its status light changing colour. Under ten seconds,
     // and the last frame runs into the first.
     sensors: {
-        url: "/blog/aruba-sensors/",
+        url: "/blog/making-network-monitoring-ridiculously-easy/",
         badge: "Blog post",
         icon: "post",
         caption: "How we made network monitoring feel simple",
@@ -140,7 +140,7 @@ window.DB_CARDS = {
         alt: "The Hunch canvas: a meeting video flows through transcription and summary blocks into a finished product brief",
     },
     agents: {
-        url: "/blog/reliable-background-agents/",
+        url: "/blog/building-reliable-persistent-ai-agents/",
         badge: "Blog post",
         icon: "post",
         caption: "Before OpenClaw. Early is still wrong :(",
@@ -241,7 +241,7 @@ window.DB_CARDS = {
         alt: "Takeoff's trailer. It opens on the title card: 'a short story about takeoff' handwritten above a pencil sketch of a small round probe on white paper",
     },
     makingof: {
-        url: "/blog/how-i-made-takeoff/",
+        url: "/blog/how-i-made-takeoff-interactive-story/",
         badge: "Blog post",
         icon: "post",
         caption: "Six evenings, and a joy to make",

@@ -10,8 +10,8 @@ This script rewrites what is between them, so edit the words, pictures and order
 posts. A new post needs the two markers pasted where the grid should go (after the article, outside any
 element whose links or paragraphs are styled), an entry in POSTS, and an entry in PAGES.
 
-The sensors post is itself generated, so its block lives in aruba-sensors/page.template.html and this
-script runs aruba-sensors/build.py afterwards.
+The sensors post is itself generated, so its block lives in making-network-monitoring-ridiculously-easy/page.template.html and this
+script runs making-network-monitoring-ridiculously-easy/build.py afterwards.
 
 Styles are in more.css and the hover and scroll-in are in more.js. Change either and bump V below, or
 returning visitors keep the copy their browser cached.
@@ -39,19 +39,19 @@ ICONS = {
 #   ox, oy             the point the slow push-in heads for while the billboard is pointed at
 #   event              the post's own small animation, drawn over the picture (see "Each post's own small event" in more.css)
 POSTS = [
-    dict(id="sensors", url="/blog/aruba-sensors/",
+    dict(id="sensors", url="/blog/making-network-monitoring-ridiculously-easy/",
          title="What it took to make network monitoring ridiculously easy",
          dek="Strong opinions about white light, fluted columns and molded cardboard.", meta="17 min read",
          img=MORE + "sensors-office.webp", ar=2, tone="#e6e6e8", light=True, fx="100%", fy="50%", ox="73%", oy="62%",
          event='<i class="fx fx-led" aria-hidden="true"></i>',
          alt="A slim white sensor on the wall of a bright office."),
-    dict(id="takeoff", url="/blog/how-i-made-takeoff/",
+    dict(id="takeoff", url="/blog/how-i-made-takeoff-interactive-story/",
          title="How I made Takeoff",
          dek="Six evenings, my own piano and a lot of tiny tools.", meta="10 min read",
          img=MORE + "takeoff-paper.webp", ar=1.7778, tone="#ebe6d8", light=True, fx="60%", fy="50%", ox="49%", oy="50%",
          event='<i class="fx fx-ping" aria-hidden="true"></i><i class="fx fx-ping b" aria-hidden="true"></i>',
          alt="The game's first room, sketched in pencil on cream paper: a small round drone among docking clamps."),
-    dict(id="agents", url="/blog/reliable-background-agents/",
+    dict(id="agents", url="/blog/building-reliable-persistent-ai-agents/",
          title="Lessons from Building Reliable Background Agents",
          dek="When a background agent starts hallucinating at 3am, there's nobody around to fix it.", meta="15 min read",
          img=CARDS + "04-agents-office.webp", ar=1.3333, tone="#0b130e", fx="30%", fy="50%", ox="34%", oy="50%",
@@ -95,9 +95,9 @@ TILES = {t["id"]: t for t in [
 
 # Which file holds each post's block.
 PAGES = {
-    "sensors": "aruba-sensors/page.template.html",
-    "takeoff": "how-i-made-takeoff/index.html",
-    "agents": "reliable-background-agents/index.html",
+    "sensors": "making-network-monitoring-ridiculously-easy/page.template.html",
+    "takeoff": "how-i-made-takeoff-interactive-story/index.html",
+    "agents": "building-reliable-persistent-ai-agents/index.html",
 }
 
 START = "<!-- more:start (written by blog/build_more.py: edit that file, not this block) -->"
@@ -172,4 +172,4 @@ for post, rel in PAGES.items():
     assert len(block.findall(text)) == 1, f"{rel}: expected exactly one more:start … more:end block"
     f.write_text(block.sub(lambda m: grid(post), text))
     print("wrote", rel)
-subprocess.run([sys.executable, str(here / "aruba-sensors" / "build.py")], check=True)
+subprocess.run([sys.executable, str(here / "making-network-monitoring-ridiculously-easy" / "build.py")], check=True)

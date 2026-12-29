@@ -19,3 +19,11 @@ Every post ends with the same "More to read, watch and play" grid: the other pos
 - Styles are in `blog/more.css`, hover and scroll-in in `blog/more.js`. After changing either, bump `V` in `build_more.py` and re-run it, or returning visitors keep their cached copy.
 - A tile can play a clip over its whole face while pointed at (or centred, on a phone): give it `clip=` in `TILES`. The Generative Data Apps tile's clip is cut from Hex's launch video by `blog/cut_gda_clip.py`; the moments and crops are listed at the top of that file.
 - A new post needs the two markers, an entry in `POSTS` and an entry in `PAGES`. If a post's title or reading time changes, update its entry in `POSTS` too.
+
+## Post addresses
+
+Each post lives in `blog/<slug>/`, and the slug is its public address, so choose it for a reader and a search engine: the post's subject in plain words, not a project nickname.
+
+- GitHub Pages can't send a real redirect. When a post moves, its old folder keeps a small page that forwards visitors and search engines to the new address. `blog/build_redirects.py` writes those pages from its `MOVED` list; run it after renaming a folder, and never delete an entry or an old folder.
+- A move also touches `sitemap.xml`, `llms.txt`, `cards.js`, `index.html`, `website copy.md`, the post's own canonical and `og:url` tags, and `POSTS` and `PAGES` in `blog/build_more.py`. Search the repo for the old slug and expect to find it only in `build_redirects.py` and the forwarding pages.
+- The Takeoff game (`~/code/takeoff`) links to its making-of post from the pause screen.
