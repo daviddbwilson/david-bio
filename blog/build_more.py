@@ -45,7 +45,7 @@ POSTS = [
          img=MORE + "sensors-office.webp", ar=2, tone="#e6e6e8", light=True, fx="100%", fy="50%", ox="73%", oy="62%",
          event='<i class="fx fx-led" aria-hidden="true"></i>',
          alt="A slim white sensor on the wall of a bright office."),
-    dict(id="takeoff", url="/blog/how-i-made-takeoff-interactive-story/",
+    dict(id="takeoff", url="/blog/how-i-made-takeoff/",
          title="How I made Takeoff",
          dek="Six evenings, my own piano and a lot of tiny tools.", meta="10 min read",
          img=MORE + "takeoff-paper.webp", ar=1.7778, tone="#ebe6d8", light=True, fx="60%", fy="50%", ox="49%", oy="50%",
@@ -96,7 +96,7 @@ TILES = {t["id"]: t for t in [
 # Which file holds each post's block.
 PAGES = {
     "sensors": "designing-aruba-uxi-sensors/page.template.html",
-    "takeoff": "how-i-made-takeoff-interactive-story/index.html",
+    "takeoff": "how-i-made-takeoff/index.html",
     "agents": "building-reliable-persistent-ai-agents/index.html",
 }
 

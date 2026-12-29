@@ -22,8 +22,10 @@ Every post ends with the same "More to read, watch and play" grid: the other pos
 
 ## Post addresses
 
-Each post lives in `blog/<slug>/`, and the slug is its public address, so choose it for a reader and a search engine: the post's subject in plain words, not a project nickname.
+Each post lives in `blog/<slug>/`, and the slug is its public address. Name it for the post's subject, using the words a stranger would search for (a product's real name, for instance), not for its headline: headlines get rewritten, and the address should outlive them. The sensors post is `designing-aruba-uxi-sensors` under the headline "What it took to make network monitoring ridiculously easy".
 
-- GitHub Pages can't send a real redirect. When a post moves, its old folder keeps a small page that forwards visitors and search engines to the new address. `blog/build_redirects.py` writes those pages from its `MOVED` list; run it after renaming a folder, and never delete an entry or an old folder.
+- Words in an address count for very little in search. The `<title>` tag, the description and links from other sites count for far more. A headline that doesn't name its subject gets a longer `<title>` that does (the sensors post's `SEARCH_SUFFIX`, the Takeoff post's `<title>`); the `<h1>` and `og:title` stay the headline.
+- Don't move a post that other sites already link to just to improve its address. The Takeoff post was moved for that reason on 2026-12-28 and moved back the same day.
+- The site is GitHub Pages behind Cloudflare. GitHub Pages can't send a real redirect (Cloudflare could, with Redirect Rules in its dashboard; none are set up). When a post moves, its old folder keeps a small page that forwards visitors and search engines to the new address. `blog/build_redirects.py` writes those pages from its `MOVED` list; run it after renaming a folder, and never delete an entry or an old folder.
 - A move also touches `sitemap.xml`, `llms.txt`, `cards.js`, `index.html`, `website copy.md`, the post's own canonical and `og:url` tags, and `POSTS` and `PAGES` in `blog/build_more.py`. Search the repo for the old slug and expect to find it only in `build_redirects.py` and the forwarding pages.
 - The Takeoff game (`~/code/takeoff`) links to its making-of post from the pause screen.

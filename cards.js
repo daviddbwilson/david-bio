@@ -241,7 +241,7 @@ window.DB_CARDS = {
         alt: "Takeoff's trailer. It opens on the title card: 'a short story about takeoff' handwritten above a pencil sketch of a small round probe on white paper",
     },
     makingof: {
-        url: "/blog/how-i-made-takeoff-interactive-story/",
+        url: "/blog/how-i-made-takeoff/",
         badge: "Blog post",
         icon: "post",
         caption: "Six evenings, and a joy to make",

@@ -3,7 +3,7 @@
     python3 build.py
 
 article.md is the text of the post and the file to edit; index.html is generated, so do not edit it by hand.
-The page copies the look of ../how-i-made-takeoff-interactive-story/ (same colours, fonts and four text sizes) and has no
+The page copies the look of ../how-i-made-takeoff/ (same colours, fonts and four text sizes) and has no
 dependencies beyond the two web fonts. Needs macOS `sips` to read image sizes.
 
 The markdown it understands is only what the post uses: one "> " note (shown at the foot of the page), #/##/### headings, paragraphs,

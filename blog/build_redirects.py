@@ -19,7 +19,8 @@ MOVED = {
     "aruba-sensors": "designing-aruba-uxi-sensors",
     "making-network-monitoring-ridiculously-easy": "designing-aruba-uxi-sensors",
     "reliable-background-agents": "building-reliable-persistent-ai-agents",
-    "how-i-made-takeoff": "how-i-made-takeoff-interactive-story",
+    # Went the other way: the post moved here for a few hours on 2026-12-28, then back to its original address.
+    "how-i-made-takeoff-interactive-story": "how-i-made-takeoff",
 }
 
 PAGE = """<!DOCTYPE html>
