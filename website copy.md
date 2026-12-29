@@ -31,7 +31,7 @@ Each of these links shows a preview picture with a short caption and a badge on 
 | agents | Blog post | Before OpenClaw. Early is still wrong :( |
 | project | Talk (video) | LinkedIn Rewind. Idea to production in four days. |
 | Hex | Website (button: "Visit Hex website") | none (the picture carries Hex's headline, "The Analytics platform for humans and agents", and nine customer logos) |
-| generative data apps | Blog post | My first product launch at Hex |
+| generative data apps | Blog post | My first product launch at Hex (a looping silent clip from the launch video: Olivia and David on the sofa, then a bar chart building, a revenue figure counting up, David talking, a heatmap filling in) |
 | precise control | Blog post (button: "Read Olivia's post") | Agent-built apps, with (customizable!) point-and-click controls; the hover card drops "with" to fit (a looping silent demo clip from the post plays) |
 | the details | Blog post | Used 1,800 evals to cut wrong AI edits from 21% to 3% |
 | Takeoff | Play | none (a looping silent trailer plays) |

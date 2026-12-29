@@ -243,7 +243,7 @@
         figure.classList.toggle("full-bleed", Boolean(card.fullBleed));
         figure.classList.toggle(
             "badge-bottom",
-            card.badgeAt === "bottom" && !words
+            card.badgeAt === "bottom"
         );
         img.style.objectPosition = card.focus || "";
         figure.classList.toggle("has-video", Boolean(card.video));
@@ -329,6 +329,14 @@
             }
         }
         fitCaption(caption, captions);
+        // A bottom badge stands on the caption, so it needs the caption's
+        // height (one line or two). Until the card is laid out, the
+        // stylesheet assumes one line.
+        if (caption.offsetHeight) {
+            figure.style.setProperty("--caption-h", caption.offsetHeight + "px");
+        } else {
+            figure.style.removeProperty("--caption-h");
+        }
     }
 
     /* ---- Mouse: a card on a springy stem ------------------------------

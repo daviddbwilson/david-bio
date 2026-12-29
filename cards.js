@@ -50,9 +50,9 @@
  *   fullBleed  Optional. true runs the photo to the bottom edge of the card,
  *            with no band of tone below it and only a light shade behind the
  *            caption. For photos of people, where the fade would hide too much.
- *   badgeAt  Optional. "bottom" puts the badge in the bottom left corner, for
- *            a picture with something in its top left. Only for cards with
- *            no caption, because the caption sits there.
+ *   badgeAt  Optional. "bottom" moves the badge out of the top left corner,
+ *            for a picture with something there (a face): to the bottom left
+ *            corner, or just above the caption when there is one.
  *   alt      Describes the image for people who can't see it.
  */
 window.DB_CARDS = {
@@ -183,12 +183,17 @@ window.DB_CARDS = {
         badge: "Blog post",
         icon: "post",
         caption: "My first product launch at Hex",
-        // A frame from the launch video, with the player's play button on it.
-        image: "assets/cards/07-hex-gda-title-card.webp",
+        // Moments from the launch video: Olivia and me on the sofa, then the
+        // charts building (blog/cut_gda_clip.py cuts it, with "card"). The
+        // still is the clip's first frame. Our heads are at the top of the
+        // frame, so the badge sits above the caption, not over Olivia's face.
+        image: "assets/cards/07-hex-gda-moments.webp",
+        video: "assets/cards/07-hex-gda-moments.mp4",
         width: 800,
-        height: 417,
+        height: 450,
+        badgeAt: "bottom",
         tone: "#1b1819",
-        alt: "Title card from the Hex launch video: Introducing Generative Data Apps",
+        alt: "Olivia and David on a sofa in the Hex launch video, Olivia mid-sentence. The clip cuts between the two of them and charts building themselves: a bar chart, a revenue figure counting up, a heatmap filling in.",
     },
     // A colleague's post about work of mine, so the button says whose it is.
     controls: {

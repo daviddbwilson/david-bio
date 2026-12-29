@@ -496,6 +496,13 @@ button:focus-visible {
     bottom: 10px;
 }
 
+/* With a caption, the badge stands on it: 12px is the caption's own bottom
+   margin, and --caption-h is set by card-preview.js (one line until then). */
+.preview-figure.badge-bottom:not(.no-caption) .preview-badge {
+    left: 12px;
+    bottom: calc(12px + var(--caption-h, 1.14rem) + 8px);
+}
+
 .preview-badge svg {
     flex: none;
     opacity: 0.9;
