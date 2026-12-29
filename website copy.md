@@ -2,7 +2,7 @@
 
 Product builder & leader.
 
-I started building software in 9th grade, modding video games before I could code, and later founded two companies:
+I started out modding video games in 9th grade, before I could code. I've since founded two companies:
 
 - **Cape Networks**, acquired by HPE Aruba. Network monitoring [hardware and software](https://david.bio/blog/designing-aruba-uxi-sensors/): >$10M revenue, used by 2,000+ customers including Microsoft, Home Depot, and [Disney](https://vimeo.com/738368274). After the acquisition, I ran the business inside Aruba for a little under three years.
 - **Hunch**: started as a [data tool](https://neon.ac/preview), became an [AI workflow builder](https://x.com/Scobleizer/status/1784743064541757913), then autonomous [agents](https://david.bio/blog/building-reliable-persistent-ai-agents/). One [project](https://www.youtube.com/watch?v=gTQG0SfJb9Y) reached 330K users in two weeks. We wound down the company in late 2025.
