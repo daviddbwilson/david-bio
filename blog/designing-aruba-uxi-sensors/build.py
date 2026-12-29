@@ -18,7 +18,7 @@ DESCRIPTION = ("Our customers had just installed a network, and we wanted them t
                "they're doing. It had to be ridiculously easy. How we designed the Aruba UXI sensors, written in 2020.")
 # The browser tab and search-result title. Search results show about 60 characters, so it leads with the subject,
 # which the headline never names. The headline on the page and on share cards stays the title from article.md.
-SEARCH_TITLE = "Designing the Aruba UXI sensors at Cape Networks – David Wilson"
+SEARCH_TITLE = "Designing the Aruba UXI sensors – David Wilson"
 META = "First published on the Aruba blog in 2020 · 17 min read"
 OG_IMAGE = "img/hero.jpg"
 # How wide each picture runs. Anything not listed sits in the 680px reading column.

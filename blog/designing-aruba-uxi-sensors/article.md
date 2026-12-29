@@ -6,7 +6,7 @@ If you're responsible for IT at a thousand retail stores, how do you investigate
 
 Ideally you'd go to the store and try it yourself.
 
-We founded Cape Networks to build the next best thing. A sensor is essentially an "automated user" in a box. It connects to a network and uses websites and applications just like you or I would, sending performance data back to the cloud.
+We founded Cape Networks to build the next best thing. A sensor is an "automated user" in a box. It connects to a network and uses websites and applications just like you or I would, sending performance data back to the cloud.
 
 We had a slight problem, though. Our prospective customers had just gone to considerable trouble and expense to install a network. We were proposing they install a whole lot more networking equipment to tell them how well they're doing.
 
@@ -19,8 +19,6 @@ Here's how we did it.
 ## 1. Starting up
 
 At the time, existing sensors were so clunky and complicated that most IT teams ignored them or even tried to build their own. We believed there was a market for a radically more user-friendly approach.
-
-### Two bets
 
 We made two contrarian bets on how we'd tackle the problem:
 
@@ -277,7 +275,9 @@ Even after months of testing, the very last change we made before mass productio
 
 ## 5. Looking back
 
-You can draw a straight line from our early aspirations at Cape to these new sensors. They are the culmination of our two bets: simplicity and zero-touch deployment.
+When we started a networking company, I didn't expect to develop strong opinions about the color of white light, the merits of fluted columns, or the structural integrity of molded cardboard.
+
+But you can draw a straight line from our early aspirations at Cape to these new sensors. They are the culmination of our two bets: simplicity and zero-touch deployment.
 
 ### Our pattern
 
