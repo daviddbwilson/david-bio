@@ -187,13 +187,14 @@ window.DB_CARDS = {
         // charts building (blog/cut_gda_clip.py cuts it, with "card"). The
         // still is the clip's first frame. Our heads are at the top of the
         // frame, so the badge sits above the caption, not over Olivia's face.
-        image: "assets/cards/07-hex-gda-moments.webp",
-        video: "assets/cards/07-hex-gda-moments.mp4",
+        // ?v= because both were recut under the same names.
+        image: "assets/cards/07-hex-gda-moments.webp?v=2",
+        video: "assets/cards/07-hex-gda-moments.mp4?v=2",
         width: 800,
         height: 450,
         badgeAt: "bottom",
         tone: "#1b1819",
-        alt: "Olivia and David on a sofa in the Hex launch video, Olivia mid-sentence. The clip cuts between the two of them and charts building themselves: a bar chart, a revenue figure counting up, a heatmap filling in.",
+        alt: "David and Olivia on a sofa in the Hex launch video, David mid-sentence. The clip cuts between the two of them and charts building themselves: a bar chart, a revenue figure counting up, a heatmap filling in.",
     },
     // A colleague's post about work of mine, so the button says whose it is.
     controls: {

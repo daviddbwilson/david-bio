@@ -21,16 +21,16 @@ SRC, OUT = sys.argv[1], sys.argv[2]
 CARD = "card" in sys.argv[3:]
 W, H, FPS, F = (800, 450, 30, 0.25) if CARD else (960, 480, 30, 0.25)   # output size, frame rate, crossfade seconds
 SEGS = [
-    (17.30, 1.95, 1280,   0,   0, 1, 0),      # Olivia talking, David looking on
+    (81.90, 1.90, 1280,   0,   0, 1, 0),      # David gesturing, Olivia smiling (I talk first)
     (25.10, 2.00,  800,  95, 270, 1, 0),      # the bar chart builds
     (54.70, 2.00,  750, 464, 226, 1, 0),      # dark deck: $0.0B counts up to $4.9B
-    (81.90, 1.90, 1280,   0,   0, 1, 0),      # David gesturing, Olivia smiling
+    (17.30, 1.95, 1280,   0,   0, 1, 0),      # Olivia talking, David looking on
     (45.95, 1.40, 1000, 160, 158, 1, 0),      # the heatmap fills in, row by row
 ] if CARD else [
-    (17.30, 1.95, 1040,  85,  25, 1, 0),      # Olivia talking, David looking on
+    (81.90, 1.90, 1040,  85,  25, 1, 0),      # David gesturing, Olivia smiling (I talk first)
     (25.10, 2.00,  800,  95, 320, 1, 0),      # the bar chart builds
     (54.70, 2.00,  750, 464, 250, .61, 40),   # dark deck: $0.0B counts up to $4.9B (shrunk and nudged right, its edges smeared outward)
-    (81.90, 1.90, 1040,  85,  25, 1, 0),      # David gesturing, Olivia smiling
+    (17.30, 1.95, 1040,  85,  25, 1, 0),      # Olivia talking, David looking on
     (45.95, 1.40,  960, 218, 228, 1, 0),      # the heatmap fills in, row by row
 ]
 for ss, d, w, x, y, k, dx in SEGS:

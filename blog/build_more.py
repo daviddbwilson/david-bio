@@ -19,7 +19,7 @@ returning visitors keep the copy their browser cached.
 import html, pathlib, re, subprocess, sys
 
 here = pathlib.Path(__file__).parent
-V = "20261229b"                      # cache version for more.css, more.js and the font file
+V = "20261229c"                      # cache version for more.css, more.js and the font file
 CARDS = "../../assets/cards/"       # the home page's card pictures, reused
 MORE = "../../assets/more/"         # pictures made for the billboards
 
@@ -71,8 +71,8 @@ POSTS = {p["id"]: p for p in [
 TILES = {t["id"]: t for t in [
     dict(id="gda", url="https://hex.tech/blog/introducing-generative-data-apps/", cta="Watch the launch video", icon="video",
          where="Hex", title="Generative data apps: prototype to launch in two months",
-         img=MORE + "gda-sofa.webp", clip=MORE + "gda-moments.mp4", ar=2, tone="#1b1819", cls="frame",
-         alt="Olivia and David on a sofa in the Hex launch video, Olivia mid-sentence."),
+         img=MORE + "gda-sofa.webp?v=2", clip=MORE + "gda-moments.mp4?v=2", ar=2, tone="#1b1819", cls="frame",
+         alt="David and Olivia on a sofa in the Hex launch video, David mid-sentence."),
     dict(id="evals", url="https://hex.tech/blog/we-used-evals-to-improve-ai-feature/", cta="Read the post", icon="post",
          where="Hex", title="1,800 evals to cut wrong AI edits", num=(21, 3), tone="#1d1320",
          label="Hex: 1,800 evals cut wrong AI edits from 21% to 3%"),
@@ -180,7 +180,7 @@ for name in ("more.css", "more.js"):
 for p in list(POSTS.values()) + list(TILES.values()):
     for key in ("img", "video", "clip"):
         if p.get(key):
-            assert (here / "x" / p[key]).resolve().exists(), f'{p["id"]}: missing {p[key]}'
+            assert (here / "x" / p[key].split("?")[0]).resolve().exists(), f'{p["id"]}: missing {p[key]}'
 block = re.compile(re.escape("<!-- more:start") + r".*?" + re.escape(END), re.S)
 for post, rel in PAGES.items():
     f = here / rel
