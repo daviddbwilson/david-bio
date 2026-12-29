@@ -8,10 +8,17 @@ permanent move), a canonical link to the new address, and a script that carries 
 The page also repeats the post's title, description and share picture, because chat apps and social sites
 read those from the address they were given and mostly don't follow the refresh.
 
-To move a post: rename its folder, add "old-folder": "new-folder" to MOVED, and run this. If a post moves
-twice, point every old name at the newest one. Never delete an entry: other sites still link to it.
+Cloudflare sits in front of GitHub Pages and can send a real redirect, so this also writes a small Cloudflare
+Worker (_cloudflare/, which GitHub Pages does not publish) that answers each old address with a 301 before the
+request reaches GitHub. The pages stay as the fallback if the Worker is ever removed.
+
+To move a post: rename its folder, add "old-folder": "new-folder" to MOVED, run this, and deploy the Worker:
+
+    npx wrangler deploy --config _cloudflare/wrangler.toml
+
+If a post moves twice, point every old name at the newest one. Never delete an entry: other sites still link to it.
 """
-import html, pathlib, re
+import html, json, pathlib, re
 
 here = pathlib.Path(__file__).parent
 SITE = "https://david.bio"
@@ -67,3 +74,42 @@ for old, new in MOVED.items():
     (here / old / "index.html").write_text(PAGE.format(
         path=path, url=SITE + path, title=html.escape(title), description=html.escape(description), image=html.escape(image)))
     print(f"/blog/{old}/ -> {path}")
+
+
+# ---- The Cloudflare Worker: the same list, as real 301s ----
+WORKER = """// Written by blog/build_redirects.py from its MOVED list: edit that file, not this one.
+// Answers a moved post's old address with a 301 to the new one, keeping the rest of the path and any ?query.
+// Anything else is passed through to the site untouched.
+const MOVED = {moved};
+
+export default {{
+  fetch(request) {{
+    const url = new URL(request.url);
+    const m = url.pathname.match(/^\\/blog\\/([^/]+)(\\/.*)?$/);
+    const to = m && Object.hasOwn(MOVED, m[1]) ? MOVED[m[1]] : null;
+    if (!to) return fetch(request);
+    const rest = !m[2] || m[2] === "/index.html" ? "/" : m[2];
+    url.pathname = "/blog/" + to + rest;
+    return Response.redirect(url.toString(), 301);
+  }},
+}};
+"""
+TOML = """# Written by blog/build_redirects.py: edit that file, not this one.
+# Deploy with: npx wrangler deploy --config _cloudflare/wrangler.toml
+name = "david-bio-redirects"
+main = "redirects-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+account_id = "{account}"
+routes = [
+{routes}
+]
+"""
+ACCOUNT = "6f8a4a1c8a93a311972f002e18f2c8ac"   # the Cloudflare account that holds the david.bio zone (an id, not a secret)
+cf = here.parent / "_cloudflare"
+cf.mkdir(exist_ok=True)
+(cf / "redirects-worker.js").write_text(WORKER.format(moved=json.dumps(MOVED, indent=2)))
+(cf / "wrangler.toml").write_text(TOML.format(account=ACCOUNT, routes="\n".join(
+    f'  {{ pattern = "david.bio/blog/{old}*", zone_name = "david.bio" }},' for old in MOVED)))
+print("wrote _cloudflare/redirects-worker.js and wrangler.toml")

@@ -1,0 +1,14 @@
+# Written by blog/build_redirects.py: edit that file, not this one.
+# Deploy with: npx wrangler deploy --config _cloudflare/wrangler.toml
+name = "david-bio-redirects"
+main = "redirects-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+account_id = "6f8a4a1c8a93a311972f002e18f2c8ac"
+routes = [
+  { pattern = "david.bio/blog/aruba-sensors*", zone_name = "david.bio" },
+  { pattern = "david.bio/blog/making-network-monitoring-ridiculously-easy*", zone_name = "david.bio" },
+  { pattern = "david.bio/blog/reliable-background-agents*", zone_name = "david.bio" },
+  { pattern = "david.bio/blog/how-i-made-takeoff-interactive-story*", zone_name = "david.bio" },
+]
